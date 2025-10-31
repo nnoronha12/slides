@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Enablement — CEO Slides (Solutions+)</title>
+<!-- San Francisco Pro Display / Helvetica Fallback -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+  :root{
+    --brand-a:#AA73FD; /* light violet */
+    --brand-b:#821BF3; /* deep violet */
+            --purple-light: #AA73FD;
+            --purple-dark: #821BF3;
+            --text-primary: #1D1D1F;
+            --text-secondary: #8E8E93;
+    --ink:#0c0c12;
+    --ink-2:#20202a;
+    --muted:#9aa0ae;
+    --glass-bg:rgba(255,255,255,.15);
+    --glass-stroke:rgba(255,255,255,.25);
+    --glass-shadow:0 12px 40px rgba(0, 0, 0, 0.08);
+    --card-shadow:0 12px 40px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Apple-grade background with subtle gradient */
+  body{
+    margin:0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+    color:#fff;
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f7 50%, #f0f0f5 100%);
+    min-height:100vh;
+    overflow:hidden;
+            position: relative;
+        }
+        
+  /* Subtle animated background shimmer */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(170, 115, 253, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(130, 27, 243, 0.03) 0%, transparent 50%);
+            animation: gradientShift 20s ease infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(2%, 2%); }
+        }
+        
+  .bg-orb{
+    display: none; /* Disable old orb effect */
+  }
+
+  /* Slide container */
+  .deck{
+    position:relative;
+    width:100vw; height:100vh;
+    display:grid; place-items:center;
+    padding:6vmin 8vmin;
+    z-index: 1;
+  }
+  .slide{
+    position:absolute; inset:6vmin 8vmin;
+    display:flex; flex-direction:column; gap:20px;
+    padding: 60px 80px 80px;
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 32px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    opacity:0; 
+    transform: translateY(20px) translateZ(0) scale(.98);
+    transition: opacity .5s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform .5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform, opacity;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .slide.active{ 
+    opacity:1; 
+    transform: translateY(0) translateZ(0) scale(1); 
+  }
+  .slide.exit-left{ 
+    transform: translateX(-3%) translateZ(0) scale(.98); 
+    opacity:0; 
+  }
+  .slide.exit-right{ 
+    transform: translateX(3%) translateZ(0) scale(.98); 
+    opacity:0; 
+  }
+  
+  /* Staggered fade-in animation for slide content */
+  .slide.active > *:nth-child(1) { animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s both; }
+  .slide.active > *:nth-child(2) { animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s both; }
+  .slide.active > *:nth-child(3) { animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both; }
+  .slide.active > *:nth-child(4) { animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both; }
+  .slide.active > *:nth-child(5) { animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both; }
+  
+  @keyframes fadeInUp {
+            from {
+                opacity: 0;
+      transform: translateY(20px) translateZ(0);
+            }
+            to {
+                opacity: 1;
+      transform: translateY(0) translateZ(0);
+    }
+  }
+
+  /* Header / Title */
+  .brandbar{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:14px;
+    font-weight:700; letter-spacing:.3px;
+    color: var(--text-primary);
+  }
+  .logo{
+    height: 32px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo img{
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+  }
+  .tag{
+    font-size:12px; 
+    color: var(--text-primary);
+    padding:8px 14px; 
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.35);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  h1{
+    font-size: clamp(40px, 5vw, 72px);
+    margin: 0 0 12px; 
+    line-height: 1.1;
+            font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+  .subtitle{
+    font-size: clamp(18px, 1.6vw, 28px);
+    color: #8E8E93;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+  .accent{
+            background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-light) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 16px; border-radius:20px;
+    border:1px solid rgba(255,255,255,.35);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+            color: var(--text-primary);
+    font-weight:600; 
+    font-size:14px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Two-column + cards */
+  .grid{
+    display:grid; gap:20px;
+  }
+  .cols-2{ grid-template-columns: 1fr 1fr; }
+  .cols-3{ grid-template-columns: repeat(3, 1fr); }
+  .cols-4{ grid-template-columns: repeat(4, 1fr); }
+  @media (max-width:1080px){
+    .cols-2, .cols-3, .cols-4{ grid-template-columns: 1fr; }
+  }
+  .card{
+    padding:24px 22px; 
+    border-radius:24px;
+    border:1px solid rgba(255,255,255,.25);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(40px) saturate(180%);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    transition: transform .3s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                border-color .3s ease,
+                box-shadow .3s ease;
+  }
+  .card:hover{ 
+    transform: translateY(-4px); 
+    border-color: rgba(170, 115, 253, 0.4);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
+  }
+
+  .kicker{ 
+    font-size:12px; 
+    letter-spacing:.08em; 
+    text-transform:uppercase; 
+            color: var(--text-primary);
+    font-weight: 600;
+  }
+  .h2{ 
+    font-weight:800; 
+    font-size: clamp(18px, 2.4vw, 32px); 
+    margin:6px 0 10px;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+  .h3{ 
+    font-weight:700; 
+    font-size: clamp(15px, 1.8vw, 22px); 
+    margin:0 0 10px;
+    color: var(--text-primary);
+    letter-spacing: -0.005em;
+  }
+  .muted{ 
+            color: var(--text-secondary);
+    font-weight: 300;
+    font-size: clamp(13px, 1.3vw, 18px);
+            line-height: 1.5;
+        }
+  ul{ margin:0; padding-left:20px; }
+  li{ margin:8px 0; }
+
+  /* Table (Costs) */
+  .table{
+    width:100%; 
+    border-collapse:separate; 
+    border-spacing:0 8px; 
+    font-size:16px;
+  }
+  .table thead th{
+    text-align:left; 
+    font-weight:700; 
+    padding:16px 20px;
+    color: var(--text-primary);
+    border-bottom:1px solid rgba(255,255,255,.25);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .table tbody tr{
+    background: rgba(255, 255, 255, 0.1);
+    border:1px solid rgba(255,255,255,.2);
+    transition: background 0.2s ease;
+  }
+  .table tbody tr:hover{
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .table td{ 
+    padding:16px 20px; 
+    border-top:1px solid rgba(255,255,255,.15);
+    color: var(--text-primary);
+    font-weight: 400;
+  }
+
+  /* Footer nav */
+  .footer{
+    position:absolute; left:48px; right:48px; bottom:36px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    pointer-events:none;
+  }
+  .nav{
+    display:flex; gap:16px; pointer-events:auto;
+  }
+  .btn{
+    cursor:pointer; 
+    border:none; 
+    outline:none;
+    padding:12px 20px; 
+    border-radius:50%;
+    width: 48px;
+    height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+    font-weight:600;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+    border:1px solid rgba(255,255,255,.3); 
+    color: var(--text-primary);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    transition: transform .2s ease, background .2s ease;
+    font-size: 18px;
+  }
+  .btn:hover{
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+  }
+  .btn:active{ transform: translateY(1px) scale(.98); }
+
+  .dots{ display:flex; gap:10px; pointer-events: auto; }
+  .dot{
+    width:8px; height:8px; border-radius:999px;
+    background:rgba(0, 0, 0, 0.15);
+    transition: transform .3s ease, background .3s ease;
+    cursor: pointer;
+  }
+  .dot:hover{
+    background: var(--purple-light);
+    transform: scale(1.2);
+  }
+  .dot.active{ 
+    background: var(--purple-dark); 
+    transform: scale(1.4); 
+  }
+
+  /* Subtle divider under titles */
+  .glowline{
+    height:1px; 
+    width:100%;
+    background: linear-gradient(90deg, transparent, rgba(170, 115, 253, 0.3), transparent);
+    margin: 20px 0;
+  }
+
+  /* Tiny help */
+  .help{
+    position:absolute; 
+    right:48px; 
+    top:36px; 
+    opacity:.6; 
+    font-size:12px;
+            color: var(--text-secondary);
+    font-weight: 500;
+  }
+  
+  /* Logo cards for partnerships */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+  
+  .logo-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    padding: 36px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+    transition: all 0.3s ease;
+    filter: grayscale(100%);
+    opacity: 0.8;
+  }
+  
+  .logo-card:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  }
+  
+  .logo-card img {
+    max-width: 140px;
+    max-height: 80px;
+    object-fit: contain;
+    filter: grayscale(100%);
+  }
+  
+  .logo-card:hover img {
+    filter: grayscale(0%);
+  }
+  
+  .logo-text {
+    font-size: 36px;
+            font-weight: 700;
+    color: var(--text-primary);
+  }
+  
+  /* Partner badge pills */
+  .partner-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 24px;
+  }
+  
+  .partner-badge {
+    padding: 8px 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    color: var(--purple-dark);
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+  }
+  
+  .partner-badge:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  /* Platform cards with logos */
+  .platform-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+  }
+        
+  .platform-card:hover {
+            transform: translateY(-4px);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
+            border-color: rgba(170, 115, 253, 0.4);
+        }
+        
+  .platform-logo {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    padding: 10px;
+    overflow: hidden;
+  }
+  
+  .platform-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  
+  .platform-content {
+    flex: 1;
+  }
+  
+  .platform-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  
+  .platform-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  
+  /* Strengths/Weaknesses cards */
+  .strength-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    padding: 32px;
+  }
+  
+  .strength-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+  
+  /* Quote/Statement card */
+  .quote-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(40px) saturate(180%);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    padding: 48px 60px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .quote-text {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin-bottom: 20px;
+  }
+  
+  .quote-subtext {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+        
+  /* Slide counter - Apple keynote style */
+  .slide-number {
+    position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+    bottom: 40px;
+    font-size: 13px;
+    color: rgba(26, 26, 26, 0.35);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+  
+  /* Apple-style Roadmap Timeline */
+  .timeline-container {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 0;
+  }
+  
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #E5E5EA;
+    transform: translateX(-50%);
+  }
+  
+  .timeline-milestone {
+    position: relative;
+    margin-bottom: 120px;
+    opacity: 0;
+    transform: translateY(30px) translateZ(0);
+    will-change: transform, opacity;
+  }
+  
+  .slide.active .timeline-milestone:nth-child(1) { animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both; }
+  .slide.active .timeline-milestone:nth-child(2) { animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s both; }
+  .slide.active .timeline-milestone:nth-child(3) { animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s both; }
+  .slide.active .timeline-milestone:nth-child(4) { animation: fadeInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.65s both; }
+  
+  .timeline-milestone:last-child {
+    margin-bottom: 0;
+  }
+  
+  .timeline-milestone.left .timeline-content {
+    text-align: right;
+    padding-right: 60px;
+    margin-right: 50%;
+  }
+  
+  .timeline-milestone.right .timeline-content {
+    text-align: left;
+    padding-left: 60px;
+    margin-left: 50%;
+  }
+  
+  .timeline-dot {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #AA73FD 0%, #821BF3 100%);
+    box-shadow: 0 0 0 4px rgba(170, 115, 253, 0.15),
+                0 0 20px rgba(170, 115, 253, 0.4);
+    z-index: 2;
+  }
+  
+  .timeline-content {
+    padding: 12px 0;
+  }
+  
+  .timeline-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+  
+  .timeline-date {
+    font-size: 13px;
+    font-weight: 500;
+    color: #8E8E93;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  
+  .timeline-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: #6E6E73;
+    line-height: 1.5;
+    max-width: 320px;
+  }
+  
+  .timeline-milestone.left .timeline-desc {
+    margin-left: auto;
+  }
+  
+  .timeline-milestone.right .timeline-desc {
+    margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-orb"></div>
+
+<div class="deck" id="deck">
+
+        <!-- Slide 1: Cover -->
+  <section class="slide active">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+        </div>
+        <div>
+          <div class="kicker">Solutions+</div>
+        </div>
+            </div>
+        </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+      <h1><span class="accent">AI Enablement</span></h1>
+      <div class="subtitle">Scaling AI across BPO processes and beyond</div>
+    </div>
+
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+      </div>
+      <div class="slide-number">Slide 1 of 10</div>
+    </div>
+  </section>
+        
+        <!-- Slide 2: Objectives -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+                </div>
+        <div class="kicker">Objectives</div>
+                    </div>
+                    </div>
+
+    <h1>Overall Objective</h1>
+    <div class="subtitle">Scale and develop AI use cases within BPO processes and beyond</div>
+    <div class="glowline"></div>
+
+    <div class="grid cols-4">
+      <div class="card">
+        <div class="h3">Drive automation</div>
+        <div class="muted">Drive automation and efficiency in BPO operations</div>
+                </div>
+      <div class="card">
+        <div class="h3">Strategic support</div>
+        <div class="muted">Leverage AI for strategic decision support</div>
+      </div>
+      <div class="card">
+        <div class="h3">Client experience</div>
+        <div class="muted">Enhance client experience through AI-driven insights</div>
+      </div>
+      <div class="card">
+        <div class="h3">Scalable frameworks</div>
+        <div class="muted">Establish scalable frameworks for AI adoption</div>
+            </div>
+        </div>
+
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+      </div>
+      <div class="slide-number">Slide 2 of 10</div>
+    </div>
+  </section>
+        
+        <!-- Slide 3: Platform Options -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+                    </div>
+        <div class="kicker">Platform Options</div>
+                    </div>
+                    </div>
+
+    <h1>Platform Options</h1>
+    <div class="glowline"></div>
+
+    <div class="grid cols-4">
+      <div class="card">
+        <div class="h3">n8n</div>
+        <div class="pill" style="display: inline-block; margin: 12px 0;">Current</div>
+        <div class="muted">Flexible, low-code, S+ tenant friendly</div>
+                    </div>
+      <div class="card">
+        <div class="h3">Applied AI</div>
+        <div class="muted">No-code for business users, vendor-hosted creation</div>
+                </div>
+      <div class="card">
+        <div class="h3">Beam AI</div>
+        <div class="muted">Developer-oriented, open to co-development partnerships</div>
+      </div>
+      <div class="card">
+        <div class="h3">Ultrasafe</div>
+        <div class="muted">Specialized AI models, invoice PoC in progress</div>
+            </div>
+        </div>
+        
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+                    </div>
+      <div class="slide-number">Slide 3 of 10</div>
+                </div>
+  </section>
+
+  <!-- Slide 4: Strengths & Weaknesses -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+                </div>
+        <div class="kicker">Assessment</div>
+            </div>
+        </div>
+        
+    <h1>Strengths & Weaknesses</h1>
+    <div class="glowline"></div>
+
+    <div class="grid cols-2">
+      <div class="strength-card">
+        <div class="strength-icon">✅</div>
+        <div class="h3">Strengths</div>
+        <ul class="muted">
+          <li>Mature platforms (n8n)</li>
+          <li>Business-user friendly (Applied AI)</li>
+          <li>Flexible partnership models (Beam AI)</li>
+          <li>Specialized models (Ultrasafe)</li>
+                    </ul>
+                </div>
+      <div class="strength-card">
+        <div class="strength-icon">⚠️</div>
+        <div class="h3">Weaknesses</div>
+        <ul class="muted">
+          <li>Learning curve for business users (n8n)</li>
+          <li>Vendor lock-in risks</li>
+          <li>High costs to build and operate AI use cases</li>
+          <li>Limited real-time/conversational AI coverage</li>
+                    </ul>
+                </div>
+                </div>
+
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+            </div>
+      <div class="slide-number">Slide 4 of 10</div>
+        </div>
+  </section>
+
+  <!-- Slide 5: Partnerships -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+                </div>
+        <div class="kicker">Strategic Partnerships</div>
+                </div>
+                </div>
+
+    <h1>Strategic Partnerships</h1>
+    
+    <div class="card" style="text-align: center; padding: 48px;">
+      <h2 class="h2" style="background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-light) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Driving AI innovation through trusted collaborations</h2>
+      <div class="subtitle" style="margin-top: 16px;">Explore co-development, sovereignty, and GTM opportunities</div>
+                </div>
+
+    <div class="logo-grid">
+      <div class="logo-card">
+        <img src="public/n8n-logo.webp" alt="n8n">
+                </div>
+      <div class="logo-card">
+        <img src="public/appliedaico_logo.jpeg" alt="Applied AI">
+                </div>
+      <div class="logo-card">
+        <img src="public/beam-ai.png" alt="Beam AI">
+                </div>
+      <div class="logo-card">
+        <img src="public/ultrasafe_ai_logo.jpeg" alt="Ultrasafe AI">
+                </div>
+            </div>
+
+    <div class="partner-badges">
+      <div class="partner-badge">Core42</div>
+      <div class="partner-badge">Microsoft</div>
+      <div class="partner-badge">Ultrasafe</div>
+      <div class="partner-badge">Applied AI</div>
+      <div class="partner-badge">Beam AI</div>
+        </div>
+        
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+                </div>
+      <div class="slide-number">Slide 5 of 10</div>
+                </div>
+  </section>
+
+  <!-- Slide 6: Commercials / Cost Snapshot -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+        </div>
+        <div class="kicker">Commercials</div>
+            </div>
+        </div>
+        
+    <h1>Commercials / Cost Snapshot</h1>
+    <div class="glowline"></div>
+
+    <div class="grid cols-2" style="gap: 28px;">
+                    <div class="platform-card">
+        <div class="platform-logo">
+          <img src="public/n8n-logo.webp" alt="n8n">
+                    </div>
+        <div class="platform-content">
+          <div class="platform-name">n8n</div>
+          <div class="platform-desc">Open-source (0 AED) or Enterprise (16K AED/month/instance)</div>
+                    </div>
+                    </div>
+                    <div class="platform-card">
+        <div class="platform-logo">
+          <img src="public/appliedaico_logo.jpeg" alt="Applied AI">
+                </div>
+        <div class="platform-content">
+          <div class="platform-name">Applied AI</div>
+          <div class="platform-desc">Contract + credits, workflow creation on vendor tenant</div>
+        </div>
+                    </div>
+                    <div class="platform-card">
+        <div class="platform-logo">
+          <img src="public/beam-ai.png" alt="Beam AI">
+        </div>
+        <div class="platform-content">
+          <div class="platform-name">Beam AI</div>
+          <div class="platform-desc">Setup fees, monthly hosting, execution tokens, partnership options</div>
+        </div>
+                    </div>
+                    <div class="platform-card">
+        <div class="platform-logo">
+          <img src="public/ultrasafe_ai_logo.jpeg" alt="Ultrasafe AI">
+                    </div>
+        <div class="platform-content">
+          <div class="platform-name">Ultrasafe</div>
+          <div class="platform-desc">To be discussed, proprietary AI models</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card" style="margin-top: 24px; text-align: center; padding: 28px;">
+      <div class="muted" style="font-size: 16px;"><strong>Common Factors:</strong> LLM usage costs (~45 AED / 1M tokens), S+ infrastructure costs</div>
+        </div>
+        
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+    </div>
+      <div class="slide-number">Slide 6 of 10</div>
+            </div>
+  </section>
+
+  <!-- Slide 7: Other Platforms Analyzed -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+                </div>
+        <div class="kicker">Scan of Landscape</div>
+            </div>
+        </div>
+        
+    <h1>Other Platforms Analyzed</h1>
+    <div class="glowline"></div>
+
+    <div class="grid cols-3">
+      <div class="card"><div class="h3">Airia</div><div class="muted">In-scope review</div></div>
+      <div class="card"><div class="h3">Aleria</div><div class="muted">In-scope review</div></div>
+      <div class="card"><div class="h3">Deloitte Genie</div><div class="muted">Advisory tooling</div></div>
+      <div class="card"><div class="h3">Maven AGI</div><div class="muted">Agent platform</div></div>
+      <div class="card"><div class="h3">Sana AI</div><div class="muted">Knowledge AI</div></div>
+      <div class="card"><div class="h3">Microsoft Co-Pilot Studio</div><div class="muted">M365-integrated</div></div>
+      <div class="card"><div class="h3">LinkDev</div><div class="muted">Services partner</div></div>
+      <div class="card"><div class="h3">DeepOpinion</div><div class="muted">Automation AI</div></div>
+                </div>
+
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+                </div>
+      <div class="slide-number">Slide 7 of 10</div>
+                </div>
+  </section>
+
+  <!-- Slide 8: Active Vendor Engagements -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+        </div>
+        <div class="kicker">Active Engagements</div>
+            </div>
+        </div>
+        
+    <h1>Active Vendor Engagements</h1>
+    <div class="glowline"></div>
+
+    <div class="grid cols-2" style="gap: 28px;">
+      <div class="platform-card">
+        <div class="platform-logo">
+          <img src="public/n8n-logo.webp" alt="n8n">
+                </div>
+        <div class="platform-content">
+          <div class="platform-name">n8n</div>
+          <div class="platform-desc">Implementing & operating for S+ and customer use cases</div>
+                </div>
+                </div>
+      <div class="platform-card">
+        <div class="platform-logo">
+          <img src="public/appliedaico_logo.jpeg" alt="Applied AI">
+                </div>
+        <div class="platform-content">
+          <div class="platform-name">Applied AI</div>
+          <div class="platform-desc">PoC complete, joint GTM discussions ongoing</div>
+                </div>
+                </div>
+      <div class="platform-card">
+        <div class="platform-logo">
+          <img src="public/beam-ai.png" alt="Beam AI">
+                </div>
+        <div class="platform-content">
+          <div class="platform-name">Beam AI</div>
+          <div class="platform-desc">Evaluating offerings, exploring JV/co-development</div>
+        </div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-logo">
+          <img src="public/ultrasafe_ai_logo.jpeg" alt="Ultrasafe AI">
+        </div>
+        <div class="platform-content">
+          <div class="platform-name">Ultrasafe</div>
+          <div class="platform-desc">PoC underway for Accounts Payable automation</div>
+                </div>
+            </div>
+        </div>
+        
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+                </div>
+      <div class="slide-number">Slide 8 of 10</div>
+                </div>
+  </section>
+
+  <!-- Slide 9: Roadmap / Next Steps -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+        </div>
+        <div class="kicker">Roadmap</div>
+      </div>
+    </div>
+        
+    <h1>Implementation Roadmap</h1>
+    <div class="glowline"></div>
+
+    <div class="timeline-container">
+      <div class="timeline-line"></div>
+      
+      <div class="timeline-milestone left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">Ultrasafe PoC Completion</div>
+          <div class="timeline-date">October 2024</div>
+          <div class="timeline-desc">Finalize proof of concept and validate Accounts Payable automation capabilities</div>
+        </div>
+      </div>
+      
+      <div class="timeline-milestone right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">Model Procurement</div>
+          <div class="timeline-date">Q4 2024</div>
+          <div class="timeline-desc">Secure Ultrasafe LLM models for production deployment</div>
+        </div>
+      </div>
+      
+      <div class="timeline-milestone left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">Platform Enhancement</div>
+          <div class="timeline-date">Q1 2025</div>
+          <div class="timeline-desc">Request and integrate critical features from Applied AI platform</div>
+        </div>
+      </div>
+      
+      <div class="timeline-milestone right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">Production Scale</div>
+          <div class="timeline-date">Q2 2025</div>
+          <div class="timeline-desc">Launch BPO use cases with evaluation framework and governance</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+      </div>
+      <div class="slide-number">Slide 9 of 10</div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Closing -->
+  <section class="slide">
+    <div class="brandbar">
+      <div class="brand">
+        <div class="logo">
+          <img src="public/solutions-plus.png" alt="Solutions+">
+        </div>
+        <div class="kicker">Closing</div>
+      </div>
+    </div>
+    
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+      <div class="quote-card">
+        <div class="quote-text">"AI Enablement will transform Solutions+ and our clients."</div>
+        <div class="quote-subtext">From pilots to scaled portfolio delivery</div>
+        <div class="glowline" style="margin: 32px auto; max-width: 60%;"></div>
+        <div class="quote-subtext" style="font-size: 20px; margin-top: 24px;">Align on platform choice, partnerships, and roadmap execution</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div></div>
+      <div class="nav">
+        <button class="btn prev">←</button>
+        <button class="btn next">→</button>
+      </div>
+      <div class="slide-number">Slide 10 of 10</div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWraps = document.querySelectorAll('.dots');
+
+  // Build dots per slide
+  slides.forEach((s, i)=>{
+    const dots = document.createElement('div');
+    dots.className = 'dots';
+  });
+
+  function renderDots(){
+    document.querySelectorAll('.dots').forEach(w=>{
+      w.innerHTML='';
+      slides.forEach((_, i)=>{
+        const d=document.createElement('div');
+        d.className='dot' + (i===index?' active':'');
+        d.onclick=()=>go(i);
+        w.appendChild(d);
+      });
+    });
+  }
+
+  let index = 0;
+  function go(i){
+    if(i===index) return;
+    const dir = i>index ? 'exit-left' : 'exit-right';
+    const old = slides[index];
+    const nxt = slides[i];
+    old.classList.remove('active');
+    old.classList.add(dir);
+    setTimeout(()=>{ old.classList.remove(dir); }, 400);
+    index = i;
+    nxt.classList.add('active');
+    renderDots();
+  }
+  function next(){ go(Math.min(index+1, slides.length-1)); }
+  function prev(){ go(Math.max(index-1, 0)); }
+
+  document.querySelectorAll('.next').forEach(b=>b.onclick=next);
+  document.querySelectorAll('.prev').forEach(b=>b.onclick=prev);
+  window.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowRight') next();
+    if(e.key==='ArrowLeft') prev();
+  });
+
+  // Render dots initially
+  renderDots();
+
+  // Subtle auto-animate title glow on first slide
+  setTimeout(()=>{
+    const s0 = slides[0].querySelector('h1');
+    if(!s0) return;
+    s0.animate([
+      { textShadow:'0 6px 30px rgba(0,0,0,.25)' },
+      { textShadow:'0 10px 40px rgba(0,0,0,.35)' }
+    ], { duration:1200, direction:'alternate', iterations:2, easing:'ease-in-out' });
+  }, 300);
+    </script>
+</body>
+</html>

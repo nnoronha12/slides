@@ -1,0 +1,399 @@
+{
+  "name": "Dynamic Slide Builder - AI Powered",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "generate-slides",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook - User Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "generate-slides-webhook"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.design_guideline_url || 'https://raw.githubusercontent.com/your-repo/slides.html' }}",
+        "authentication": "none",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "string"
+            }
+          }
+        }
+      },
+      "id": "get-design-guideline",
+      "name": "Get Design Guideline",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [450, 300],
+      "notes": "Fetches the baseline HTML template with design system (colors, typography, glassmorphism styles)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract design system from baseline HTML\nconst html = $input.first().json.data;\n\n// Parse CSS variables and design tokens\nconst cssVarsMatch = html.match(/:root\\{([^}]+)\\}/s);\nconst cssVars = cssVarsMatch ? cssVarsMatch[1] : '';\n\n// Extract key styles\nconst styleMatch = html.match(/<style>([\\s\\S]*?)<\\/style>/);\nconst fullStyles = styleMatch ? styleMatch[1] : '';\n\n// Build design guideline object\nconst designGuideline = {\n  colors: {\n    brand_primary: '#AA73FD',\n    brand_secondary: '#821BF3',\n    text_primary: '#1D1D1F',\n    text_secondary: '#8E8E93',\n    glass_bg: 'rgba(255,255,255,.15)',\n    glass_stroke: 'rgba(255,255,255,.25)'\n  },\n  typography: {\n    font_family: \"'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif\",\n    h1_size: 'clamp(40px, 5vw, 72px)',\n    h2_size: 'clamp(18px, 2.4vw, 32px)',\n    h3_size: 'clamp(15px, 1.8vw, 22px)',\n    body_size: 'clamp(13px, 1.3vw, 18px)'\n  },\n  effects: {\n    backdrop_filter: 'blur(40px) saturate(180%)',\n    border_radius: '32px',\n    card_radius: '24px',\n    shadow: '0 12px 40px rgba(0, 0, 0, 0.08)',\n    transition: 'opacity .5s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform .5s cubic-bezier(0.25, 0.46, 0.45, 0.94)'\n  },\n  layout: {\n    slide_padding: '60px 80px 80px',\n    grid_gap: '20px',\n    card_padding: '24px 22px'\n  },\n  fullStyles: fullStyles,\n  cssVariables: cssVars\n};\n\n// Get user request data\nconst userRequest = $('Webhook - User Request').first().json.body;\n\nreturn {\n  json: {\n    designGuideline,\n    userRequest,\n    slide_count: userRequest.slide_count || 5,\n    topic: userRequest.topic || 'Presentation',\n    brand_name: userRequest.brand_name || 'Company',\n    brand_logo: userRequest.brand_logo || '',\n    slides_generated: 0\n  }\n};"
+      },
+      "id": "parse-design-system",
+      "name": "Parse Design System",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [650, 300],
+      "notes": "Extracts design tokens (colors, typography, effects) from baseline template"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "slide-context",
+              "name": "slide_context",
+              "value": "={{ JSON.stringify($json) }}",
+              "type": "string"
+            },
+            {
+              "id": "current-slide",
+              "name": "current_slide_number",
+              "value": "=1",
+              "type": "number"
+            },
+            {
+              "id": "slides-array",
+              "name": "slides_html_array",
+              "value": "=[]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "init-slide-loop",
+      "name": "Initialize Slide Loop",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [850, 300],
+      "notes": "Prepares loop variables for iterative slide generation"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "check-slide-count",
+              "leftValue": "={{ $json.current_slide_number }}",
+              "rightValue": "={{ $json.slide_count }}",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "check-more-slides",
+      "name": "Check More Slides?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1050, 300],
+      "notes": "Loop condition: continue if current_slide <= slide_count"
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {
+          "temperature": 0.7,
+          "maxTokens": 2000
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an expert slide designer creating beautiful, Apple-inspired presentations.\n\n**Design Guideline:**\n{{ JSON.stringify($('Parse Design System').first().json.designGuideline, null, 2) }}\n\n**User Request:**\nTopic: {{ $('Parse Design System').first().json.topic }}\nBrand: {{ $('Parse Design System').first().json.brand_name }}\nTotal Slides: {{ $('Parse Design System').first().json.slide_count }}\n\n**Current Task:**\nGenerate slide {{ $json.current_slide_number }} of {{ $('Parse Design System').first().json.slide_count }}\n\n**Slide Types to Consider:**\n- Slide 1: Cover/Title slide with hero message\n- Middle slides: Content slides (objectives, features, data, comparisons, partnerships)\n- Last slide: Closing/CTA slide\n\n**Requirements:**\n1. Use the glassmorphism design system (translucent panels, soft shadows, gradient borders)\n2. Apply the exact color palette from the guideline\n3. Use Inter/SF Pro Display font family\n4. Include proper semantic HTML structure\n5. Add fade-in animations for content elements\n6. Make it responsive and accessible\n\n**Output Format (JSON only):**\n```json\n{\n  \"slide_number\": 1,\n  \"slide_title\": \"Title Here\",\n  \"slide_type\": \"cover|content|closing\",\n  \"slide_html\": \"<section class='slide'>...</section>\"\n}\n```\n\nGenerate ONLY the JSON response, no additional text.",
+              "role": "user"
+            }
+          ]
+        }
+      },
+      "id": "ai-generate-slide",
+      "name": "AI Generate Slide",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [1250, 200],
+      "notes": "Uses GPT-4o to generate one slide with design system constraints"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse AI response\nconst aiResponse = $input.first().json.message?.content || $input.first().json.text || '{}';\n\nlet slideData;\ntry {\n  // Extract JSON from markdown code blocks if present\n  const jsonMatch = aiResponse.match(/```json\\s*([\\s\\S]*?)\\s*```/) || aiResponse.match(/\\{[\\s\\S]*\\}/);\n  const jsonStr = jsonMatch ? (jsonMatch[1] || jsonMatch[0]) : aiResponse;\n  slideData = JSON.parse(jsonStr);\n} catch (e) {\n  // Fallback: create a basic slide\n  slideData = {\n    slide_number: $json.current_slide_number,\n    slide_title: 'Generated Slide',\n    slide_type: 'content',\n    slide_html: `<section class=\"slide\"><h1>Slide ${$json.current_slide_number}</h1></section>`\n  };\n}\n\n// Get existing context\nconst context = $('Initialize Slide Loop').first().json;\nconst slidesArray = context.slides_html_array || [];\n\n// Add new slide to array\nslidesArray.push({\n  number: slideData.slide_number,\n  title: slideData.slide_title,\n  type: slideData.slide_type,\n  html: slideData.slide_html\n});\n\nreturn {\n  json: {\n    ...context,\n    slides_html_array: slidesArray,\n    current_slide_number: context.current_slide_number + 1,\n    last_slide_generated: slideData\n  }\n};"
+      },
+      "id": "store-slide",
+      "name": "Store Slide in Array",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1450, 200],
+      "notes": "Parses AI JSON response and appends slide HTML to array"
+    },
+    {
+      "parameters": {
+        "amount": 500,
+        "unit": "milliseconds"
+      },
+      "id": "wait-between-slides",
+      "name": "Wait (Rate Limiting)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1650, 200],
+      "notes": "Prevents API rate limiting between slide generations"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge all slides into final HTML document\nconst context = $input.first().json;\nconst slides = context.slides_html_array || [];\nconst designGuideline = $('Parse Design System').first().json.designGuideline;\nconst userRequest = $('Parse Design System').first().json.userRequest;\n\n// Build complete HTML document\nconst slidesHtml = slides.map(s => s.html).join('\\n\\n');\n\nconst finalHtml = `<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<title>${userRequest.topic || 'Dynamic Presentation'}</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap\" rel=\"stylesheet\">\n<style>\n${designGuideline.fullStyles}\n</style>\n</head>\n<body>\n<div class=\"bg-orb\"></div>\n\n<div class=\"deck\" id=\"deck\">\n\n${slidesHtml}\n\n</div>\n\n<script>\n  const slides = Array.from(document.querySelectorAll('.slide'));\n  const dotsWraps = document.querySelectorAll('.dots');\n\n  // Build dots per slide\n  slides.forEach((s, i)=>{\n    const dots = document.createElement('div');\n    dots.className = 'dots';\n  });\n\n  function renderDots(){\n    document.querySelectorAll('.dots').forEach(w=>{\n      w.innerHTML='';\n      slides.forEach((_, i)=>{\n        const d=document.createElement('div');\n        d.className='dot' + (i===index?' active':'');\n        d.onclick=()=>go(i);\n        w.appendChild(d);\n      });\n    });\n  }\n\n  let index = 0;\n  function go(i){\n    if(i===index) return;\n    const dir = i>index ? 'exit-left' : 'exit-right';\n    const old = slides[index];\n    const nxt = slides[i];\n    old.classList.remove('active');\n    old.classList.add(dir);\n    setTimeout(()=>{ old.classList.remove(dir); }, 400);\n    index = i;\n    nxt.classList.add('active');\n    renderDots();\n  }\n  function next(){ go(Math.min(index+1, slides.length-1)); }\n  function prev(){ go(Math.max(index-1, 0)); }\n\n  document.querySelectorAll('.next').forEach(b=>b.onclick=next);\n  document.querySelectorAll('.prev').forEach(b=>b.onclick=prev);\n  window.addEventListener('keydown', (e)=>{\n    if(e.key==='ArrowRight') next();\n    if(e.key==='ArrowLeft') prev();\n  });\n\n  // Render dots initially\n  renderDots();\n\n  // Activate first slide\n  if(slides.length > 0) {\n    slides[0].classList.add('active');\n  }\n</script>\n</body>\n</html>`;\n\nreturn {\n  json: {\n    merged_html: finalHtml,\n    slide_count: slides.length,\n    slides_metadata: slides.map(s => ({\n      number: s.number,\n      title: s.title,\n      type: s.type\n    })),\n    generated_at: new Date().toISOString(),\n    topic: userRequest.topic,\n    brand: userRequest.brand_name\n  }\n};"
+      },
+      "id": "merge-all-slides",
+      "name": "Merge All Slides",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1250, 400],
+      "notes": "Concatenates all slide HTML into complete presentation with navigation"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "upload",
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $json.google_drive_folder_id || 'root' }}",
+          "mode": "id"
+        },
+        "name": "={{ $json.topic.replace(/[^a-z0-9]/gi, '-').toLowerCase() }}-{{ $json.generated_at.split('T')[0] }}.html",
+        "options": {
+          "mimeType": "text/html"
+        }
+      },
+      "id": "upload-to-drive",
+      "name": "Upload to Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [1450, 500],
+      "notes": "Optional: Upload final HTML to Google Drive",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "sendEmail",
+        "email": "={{ $('Webhook - User Request').first().json.body.user_email || 'user@example.com' }}",
+        "subject": "=Your Dynamic Presentation: {{ $json.topic }}",
+        "emailType": "html",
+        "message": "=<h2>Your presentation is ready!</h2>\n<p><strong>Topic:</strong> {{ $json.topic }}</p>\n<p><strong>Slides Generated:</strong> {{ $json.slide_count }}</p>\n<p><strong>Generated:</strong> {{ $json.generated_at }}</p>\n<p>The HTML presentation is attached. Open it in any modern browser.</p>\n<hr>\n<p style=\"color: #8E8E93; font-size: 12px;\">Generated by n8n Dynamic Slide Builder</p>",
+        "attachments": "={{ $json.topic.replace(/[^a-z0-9]/gi, '-').toLowerCase() }}.html",
+        "options": {}
+      },
+      "id": "email-presentation",
+      "name": "Email Presentation",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1450, 600],
+      "notes": "Optional: Email final HTML to user",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Presentation generated successfully',\n  data: {\n    slide_count: $json.slide_count,\n    topic: $json.topic,\n    brand: $json.brand,\n    generated_at: $json.generated_at,\n    slides: $json.slides_metadata,\n    html_preview: $json.merged_html.substring(0, 500) + '...'\n  }\n}, null, 2) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1650, 400],
+      "notes": "Returns JSON response with metadata and HTML preview"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $json.topic.replace(/[^a-z0-9]/gi, '-').toLowerCase() }}-{{ $json.generated_at.split('T')[0] }}.html",
+        "data": "={{ $json.merged_html }}",
+        "options": {
+          "encoding": "utf8"
+        }
+      },
+      "id": "write-to-file",
+      "name": "Write to File (Local)",
+      "type": "n8n-nodes-base.writeFile",
+      "typeVersion": 1,
+      "position": [1450, 400],
+      "notes": "Saves final HTML to local filesystem"
+    }
+  ],
+  "connections": {
+    "Webhook - User Request": {
+      "main": [
+        [
+          {
+            "node": "Get Design Guideline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Design Guideline": {
+      "main": [
+        [
+          {
+            "node": "Parse Design System",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Design System": {
+      "main": [
+        [
+          {
+            "node": "Initialize Slide Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialize Slide Loop": {
+      "main": [
+        [
+          {
+            "node": "Check More Slides?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check More Slides?": {
+      "main": [
+        [
+          {
+            "node": "AI Generate Slide",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge All Slides",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Generate Slide": {
+      "main": [
+        [
+          {
+            "node": "Store Slide in Array",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Slide in Array": {
+      "main": [
+        [
+          {
+            "node": "Wait (Rate Limiting)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait (Rate Limiting)": {
+      "main": [
+        [
+          {
+            "node": "Check More Slides?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All Slides": {
+      "main": [
+        [
+          {
+            "node": "Write to File (Local)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write to File (Local)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload to Google Drive",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email Presentation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2024-10-13T00:00:00.000Z",
+      "updatedAt": "2024-10-13T00:00:00.000Z",
+      "id": "ai-automation",
+      "name": "AI Automation"
+    },
+    {
+      "createdAt": "2024-10-13T00:00:00.000Z",
+      "updatedAt": "2024-10-13T00:00:00.000Z",
+      "id": "slide-generation",
+      "name": "Slide Generation"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2024-10-13T00:00:00.000Z",
+  "versionId": "1"
+}
+

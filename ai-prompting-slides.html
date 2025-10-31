@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Learning Prompting Skills — Mastery Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #6439A9;
+  --secondary: #0D0848;
+  --accent: #C3A9F5;
+  --neutral: #FFFFFF;
+  --gradient: linear-gradient(145deg, #0D0848, #6439A9);
+  --bg-radial: radial-gradient(circle at 30% 70%, #0D0848 0%, #6439A9 100%);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--neutral);
+  background: var(--bg-radial);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated background particles */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 20% 50%, rgba(195, 169, 245, 0.05) 0%, transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(100, 57, 169, 0.05) 0%, transparent 50%);
+  animation: gradientFloat 30s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes gradientFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2%, 2%); }
+}
+
+/* Slide container */
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 4vmin;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  inset: 4vmin;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 70px 90px 90px;
+  backdrop-filter: blur(60px) saturate(200%);
+  -webkit-backdrop-filter: blur(60px) saturate(200%);
+  background: rgba(13, 8, 72, 0.4);
+  border: 2px solid rgba(195, 169, 245, 0.25);
+  border-radius: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateZ(0) scale(0.98);
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.4s;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateZ(0) scale(1);
+}
+
+.slide.exit-left {
+  transform: translateX(-2%) translateZ(0) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.slide.exit-right {
+  transform: translateX(2%) translateZ(0) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Staggered fade-in for content - Disabled to prevent flickering */
+/* Uncomment these if you want staggered content animations
+.slide.active > *:nth-child(1) { animation: fadeInUp 0.5s ease 0.1s both; }
+.slide.active > *:nth-child(2) { animation: fadeInUp 0.5s ease 0.15s both; }
+.slide.active > *:nth-child(3) { animation: fadeInUp 0.5s ease 0.2s both; }
+.slide.active > *:nth-child(4) { animation: fadeInUp 0.5s ease 0.25s both; }
+.slide.active > *:nth-child(5) { animation: fadeInUp 0.5s ease 0.3s both; }
+.slide.active > *:nth-child(6) { animation: fadeInUp 0.5s ease 0.35s both; }
+*/
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0);
+  }
+}
+
+/* Typography */
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(48px, 6vw, 80px);
+  margin: 0 0 16px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--neutral);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #C3A9F5 0%, #FFFFFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  font-size: clamp(20px, 2vw, 32px);
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  max-width: 900px;
+}
+
+.h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 3vw, 40px);
+  margin: 12px 0;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: clamp(18px, 2vw, 28px);
+  margin: 0 0 12px;
+  color: var(--neutral);
+  letter-spacing: -0.01em;
+}
+
+.body-text {
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 400;
+}
+
+.kicker {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* Header brand bar */
+.brandbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  height: 40px;
+  padding: 10px 20px;
+  border-radius: 24px;
+  background: rgba(195, 169, 245, 0.15);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(195, 169, 245, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--neutral);
+  padding: 10px 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(195, 169, 245, 0.4);
+  background: rgba(195, 169, 245, 0.12);
+  backdrop-filter: blur(20px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Cards and Grids */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1080px) {
+  .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+}
+
+.card {
+  padding: 32px 28px;
+  border-radius: 28px;
+  border: 2px solid rgba(195, 169, 245, 0.25);
+  background: rgba(13, 8, 72, 0.5);
+  backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.card:hover {
+  transform: scale(1.04) translateY(-2px);
+  border-color: rgba(195, 169, 245, 0.6);
+  box-shadow: 0 20px 60px rgba(100, 57, 169, 0.5),
+              0 0 40px rgba(195, 169, 245, 0.3);
+}
+
+.framework-card {
+  background: linear-gradient(135deg, rgba(13, 8, 72, 0.8) 0%, rgba(100, 57, 169, 0.6) 100%);
+  border: 2px solid rgba(195, 169, 245, 0.3);
+  padding: 36px;
+  border-radius: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.framework-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(195, 169, 245, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.framework-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.framework-meaning {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.framework-tagline {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+/* Bullet lists */
+ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+li {
+  margin: 16px 0;
+  padding-left: 36px;
+  position: relative;
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* Quote card */
+.quote-card {
+  background: linear-gradient(135deg, rgba(100, 57, 169, 0.6) 0%, rgba(13, 8, 72, 0.8) 100%);
+  backdrop-filter: blur(60px) saturate(200%);
+  border-radius: 36px;
+  border: 2px solid rgba(195, 169, 245, 0.4);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  padding: 60px 80px;
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-card::after {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 40px;
+  font-size: 200px;
+  color: rgba(195, 169, 245, 0.1);
+  font-family: 'Poppins', serif;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.quote-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700;
+  color: var(--neutral);
+  line-height: 1.3;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.quote-cta {
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 500;
+  color: var(--accent);
+  margin-top: 32px;
+}
+
+/* Divider */
+.glowline {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(195, 169, 245, 0.6), transparent);
+  margin: 28px 0;
+  box-shadow: 0 0 20px rgba(195, 169, 245, 0.4);
+}
+
+/* Footer navigation */
+.footer {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  pointer-events: auto;
+}
+
+.btn {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  padding: 0;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background: rgba(195, 169, 245, 0.15);
+  backdrop-filter: blur(30px);
+  border: 2px solid rgba(195, 169, 245, 0.3);
+  color: var(--neutral);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  font-size: 22px;
+  will-change: transform;
+}
+
+.btn:hover {
+  background: rgba(195, 169, 245, 0.3);
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(100, 57, 169, 0.6),
+              0 0 30px rgba(195, 169, 245, 0.4);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.slide-number {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 52px;
+  font-size: 14px;
+  color: rgba(195, 169, 245, 0.6);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+/* Example cards */
+.example {
+  padding: 24px 28px;
+  border-radius: 24px;
+  margin: 12px 0;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.example.bad {
+  background: rgba(255, 50, 50, 0.15);
+  border: 2px solid rgba(255, 50, 50, 0.4);
+  color: rgba(255, 150, 150, 0.95);
+}
+
+.example.good {
+  background: rgba(50, 255, 150, 0.15);
+  border: 2px solid rgba(50, 255, 150, 0.4);
+  color: rgba(150, 255, 200, 0.95);
+}
+
+/* Hero center layout */
+.hero-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Network animation for slide 5 */
+.network-icon {
+  width: 120px;
+  height: 120px;
+  margin: 24px auto;
+  position: relative;
+  animation: networkPulse 2s ease-in-out infinite;
+}
+
+@keyframes networkPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.network-icon::before {
+  content: '🧠';
+  font-size: 80px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Icon for brain-to-chat */
+.chat-icon {
+  font-size: 64px;
+  display: block;
+  margin: 0 auto 20px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Accessible focus styles */
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Preload optimization */
+.slide {
+  content-visibility: auto;
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- Slide 1: Hero -->
+<section class="slide active">
+  <div class="hero-center">
+    <div class="kicker">MASTER AI COMMUNICATION</div>
+    <h1><span class="gradient-text">AI Learning</span><br>Prompting Skills</h1>
+    <div class="subtitle">Master the art of speaking to AI — faster, smarter, and with purpose.</div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 1 of 9</div>
+  </div>
+</section>
+
+<!-- Slide 2: Agenda -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Agenda</div>
+    </div>
+  </div>
+  
+  <h1>What We'll <span class="gradient-text">Cover</span></h1>
+  <div class="glowline"></div>
+  
+  <div class="grid cols-4">
+    <div class="card">
+      <div class="h3">📚 Introduction</div>
+      <div class="body-text">Understanding AI prompting basics</div>
+    </div>
+    <div class="card">
+      <div class="h3">🎯 Types of Prompts</div>
+      <div class="body-text">Frameworks that work</div>
+    </div>
+    <div class="card">
+      <div class="h3">💡 Examples & Demo</div>
+      <div class="body-text">Real-world applications</div>
+    </div>
+    <div class="card">
+      <div class="h3">🚀 Surprise Challenge</div>
+      <div class="body-text">Test your new skills</div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 2 of 9</div>
+  </div>
+</section>
+
+<!-- Slide 3: What is Prompting? -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Definition</div>
+    </div>
+  </div>
+  
+  <h1>What is <span class="gradient-text">Prompting?</span></h1>
+  <div class="glowline"></div>
+  
+  <div class="card" style="max-width: 1000px; margin: 0 auto;">
+    <div class="h2">The Art of AI Communication</div>
+    <div class="body-text" style="font-size: clamp(18px, 1.8vw, 26px); margin-top: 20px;">
+      Prompting is the way we communicate with AI models. A clear prompt is like giving precise instructions to a skilled assistant — the better your prompt, the more accurate your result.
+    </div>
+    <div class="chat-icon" style="margin-top: 40px;">💬 ➡️ 🤖 ➡️ ✨</div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 3 of 9</div>
+  </div>
+</section>
+
+<!-- Slide 4: Why is Prompting Important? -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Importance</div>
+    </div>
+  </div>
+  
+  <h1>Why is Prompting <span class="gradient-text">Important?</span></h1>
+  <div class="glowline"></div>
+  
+  <div class="grid cols-3">
+    <div class="card">
+      <div class="chat-icon">🎯</div>
+      <div class="h3">Response Accuracy</div>
+      <ul>
+        <li>Determines tone and precision</li>
+        <li>Controls output format</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="chat-icon">⏱️</div>
+      <div class="h3">Time Savings</div>
+      <ul>
+        <li>Eliminates back-and-forth</li>
+        <li>Reduces revisions</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="chat-icon">🚀</div>
+      <div class="h3">Efficiency Boost</div>
+      <ul>
+        <li>Improves creativity</li>
+        <li>Ensures consistency</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 4 of 9</div>
+  </div>
+</section>
+
+<!-- Slide 5: How Do AI Models Work? -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Mechanics</div>
+    </div>
+  </div>
+  
+  <h1>How Do AI Models <span class="gradient-text">Work?</span></h1>
+  <div class="glowline"></div>
+  
+  <div class="network-icon"></div>
+  
+  <div class="card" style="max-width: 1100px; margin: 0 auto;">
+    <div class="body-text" style="font-size: clamp(18px, 1.8vw, 26px); line-height: 1.7;">
+      AI models predict text by <strong style="color: var(--accent);">pattern recognition</strong>, not understanding — your prompt sets the stage for their reasoning. The clarity of your context directly influences quality.
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 5 of 9</div>
+  </div>
+</section>
+
+<!-- Slide 6: Prompting Frameworks -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Frameworks</div>
+    </div>
+  </div>
+  
+  <h1>Prompting <span class="gradient-text">Frameworks</span></h1>
+  <div class="glowline"></div>
+  
+  <div class="grid cols-3">
+    <div class="framework-card">
+      <div class="framework-title">A.C.E</div>
+      <div class="framework-meaning">Action – Context – Expectation</div>
+      <div class="glowline" style="margin: 16px 0;"></div>
+      <div class="framework-tagline">Fast, simple, and powerful for short tasks.</div>
+    </div>
+    
+    <div class="framework-card">
+      <div class="framework-title">C.O.S.T</div>
+      <div class="framework-meaning">Context – Objective – Style – Tone</div>
+      <div class="glowline" style="margin: 16px 0;"></div>
+      <div class="framework-tagline">Efficient and structured for strategic writing.</div>
+    </div>
+    
+    <div class="framework-card">
+      <div class="framework-title">R.I.S.E.N</div>
+      <div class="framework-meaning">Role – Input – Steps – Expected Output – Notes</div>
+      <div class="glowline" style="margin: 16px 0;"></div>
+      <div class="framework-tagline">The gold standard for detailed corporate prompts.</div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 6 of 9</div>
+  </div>
+</section>
+
+<!-- Slide 7: Prompt Challenge -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Challenge</div>
+    </div>
+  </div>
+  
+  <h1>Prompt <span class="gradient-text">Challenge</span></h1>
+  <div class="subtitle">Good vs Bad Prompts</div>
+  <div class="glowline"></div>
+  
+  <div class="example bad">
+    <strong>❌ Bad Prompt:</strong><br>
+    "Summarize this report."
+  </div>
+  
+  <div class="example good">
+    <strong>✅ Good Prompt:</strong><br>
+    "You are a research analyst. Summarize this 3-page report into 5 bullet insights with key trends, focusing on actionable recommendations for executive leadership."
+  </div>
+  
+  <div class="card" style="margin-top: 32px; text-align: center; background: linear-gradient(135deg, rgba(195, 169, 245, 0.15) 0%, rgba(100, 57, 169, 0.15) 100%);">
+    <div class="h3" style="color: var(--accent);">💡 The Difference?</div>
+    <div class="body-text" style="margin-top: 12px;">
+      Context + Role + Specific Output = Superior Results
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 7 of 9</div>
+  </div>
+</section>
+
+<!-- Slide 8: Live Demo -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Demonstration</div>
+    </div>
+  </div>
+  
+  <div class="hero-center">
+    <div class="chat-icon" style="font-size: 100px; margin-bottom: 32px;">🎬</div>
+    <h1><span class="gradient-text">Live Demo</span></h1>
+    <div class="subtitle" style="max-width: 800px; margin-top: 24px;">
+      We'll craft prompts live and watch how AI transforms with the right structure.
+    </div>
+    
+    <div class="card" style="margin-top: 48px; max-width: 700px; background: linear-gradient(135deg, rgba(195, 169, 245, 0.2) 0%, rgba(13, 8, 72, 0.6) 100%);">
+      <div class="h3">What to Watch For:</div>
+      <ul style="text-align: left; margin-top: 16px;">
+        <li>Clear role assignment</li>
+        <li>Specific context setting</li>
+        <li>Defined output format</li>
+        <li>Tone and style guidance</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 8 of 9</div>
+  </div>
+</section>
+
+<!-- Slide 9: Conclusion -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Conclusion</div>
+    </div>
+  </div>
+  
+  <div class="hero-center">
+    <div class="quote-card">
+      <div class="quote-text">
+        "Prompting isn't about asking —<br>it's about directing."
+      </div>
+      <div class="glowline" style="margin: 40px auto; max-width: 60%;"></div>
+      <div class="quote-cta">
+        Start mastering prompts today.
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 9 of 9</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let index = 0;
+let isTransitioning = false;
+
+function go(i) {
+  if (i === index || i < 0 || i >= slides.length || isTransitioning) return;
+  
+  isTransitioning = true;
+  
+  const dir = i > index ? 'exit-left' : 'exit-right';
+  const old = slides[index];
+  const nxt = slides[i];
+  
+  // Remove active from old slide
+  old.classList.remove('active');
+  old.classList.add(dir);
+  
+  // Activate new slide immediately
+  index = i;
+  nxt.classList.add('active');
+  
+  // Update slide numbers
+  document.querySelectorAll('.slide-number').forEach((el) => {
+    el.textContent = `Slide ${index + 1} of ${slides.length}`;
+  });
+  
+  // Clean up after transition
+  setTimeout(() => {
+    old.classList.remove(dir);
+    isTransitioning = false;
+  }, 400);
+}
+
+function next() {
+  go(Math.min(index + 1, slides.length - 1));
+}
+
+function prev() {
+  go(Math.max(index - 1, 0));
+}
+
+// Event listeners
+document.querySelectorAll('.next').forEach(b => b.onclick = next);
+document.querySelectorAll('.prev').forEach(b => b.onclick = prev);
+
+// Keyboard navigation
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    next();
+  }
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prev();
+  }
+});
+
+// Touch/swipe support
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+});
+
+function handleSwipe() {
+  if (touchEndX < touchStartX - 50) next();
+  if (touchEndX > touchStartX + 50) prev();
+}
+
+// Initialize slide numbers
+document.querySelectorAll('.slide-number').forEach((el) => {
+  el.textContent = `Slide 1 of ${slides.length}`;
+});
+</script>
+</body>
+</html>
+

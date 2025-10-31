@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>AI Learning Prompting Skills — Keynote Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #7337FF;
+  --secondary: #B98DFF;
+  --tertiary: #E3D7FF;
+  --bg: #FFFFFF;
+  --text: #111111;
+  --text-muted: #555555;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--text);
+  background: #FAFBFF;
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated gradient mesh */
+body::before {
+  content: '';
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(115, 55, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(185, 141, 255, 0.08) 0%, transparent 50%);
+  animation: meshMove 30s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes meshMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(2%, -2%); }
+}
+
+/* Deck container */
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+}
+
+/* Slide base */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8vmin 12vmin;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.95) translateY(40px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.6s;
+  will-change: transform, opacity;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1) translateY(0);
+}
+
+.slide.exit {
+  opacity: 0;
+  transform: scale(1.05) translateY(-40px);
+}
+
+/* Typography hierarchy */
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+}
+
+h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0;
+  text-align: center;
+}
+
+h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: clamp(20px, 2.5vw, 36px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin-top: 24px;
+  text-align: center;
+  max-width: 900px;
+}
+
+.body {
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+  text-align: center;
+  max-width: 1000px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+/* Accent gradient text */
+.accent {
+  background: linear-gradient(135deg, #7337FF 0%, #B98DFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hero title styling */
+.hero-title {
+  position: relative;
+  margin-bottom: 0;
+  line-height: 1.1;
+}
+
+.hero-title-line {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 16px;
+}
+
+.hero-title-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #7337FF, #B98DFF);
+  border-radius: 3px;
+  box-shadow: 0 4px 16px rgba(115, 55, 255, 0.3);
+  animation: underlineGrow 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+.slide.active .hero-title-line:nth-child(1)::after {
+  animation: underlineGrow 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+.slide.active .hero-title-line:nth-child(3)::after {
+  animation: underlineGrow 1s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+}
+
+@keyframes underlineGrow {
+  to { width: 100%; }
+}
+
+/* Hero slide styling */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  z-index: 10;
+  position: relative;
+}
+
+.hero-badge {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--primary);
+  padding: 12px 32px;
+  background: rgba(115, 55, 255, 0.08);
+  border: 2px solid rgba(115, 55, 255, 0.2);
+  border-radius: 50px;
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.slide.active .hero-badge {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.hero-description {
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 400;
+  color: var(--text-muted);
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+  max-width: 700px;
+  text-align: center;
+}
+
+.slide.active .hero-description {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+}
+
+/* Definition slide styling */
+.definition-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 1100px;
+}
+
+.definition-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(115, 55, 255, 0.15);
+  border-radius: 32px;
+  padding: 48px 64px;
+  margin-top: 40px;
+  box-shadow: 0 16px 48px rgba(115, 55, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.slide.active .definition-card {
+  animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.definition-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(115, 55, 255, 0.03), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.definition-text {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.definition-text strong {
+  font-weight: 600;
+}
+
+.definition-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .definition-highlights {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.highlight-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(115, 55, 255, 0.1);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+}
+
+.slide.active .highlight-item:nth-child(1) {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+.slide.active .highlight-item:nth-child(2) {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.95s forwards;
+}
+
+.slide.active .highlight-item:nth-child(3) {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.1s forwards;
+}
+
+.highlight-item:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(115, 55, 255, 0.25);
+  box-shadow: 0 12px 32px rgba(115, 55, 255, 0.15);
+}
+
+.highlight-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--primary);
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.highlight-item:hover .highlight-icon {
+  color: var(--secondary);
+  transform: scale(1.1);
+}
+
+.highlight-label {
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+}
+
+/* Why It Matters slide styling */
+.why-matters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 80px;
+}
+
+@media (max-width: 900px) {
+  .why-matters-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.problem-card,
+.solution-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  padding: 56px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.problem-card {
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.06);
+}
+
+.solution-card {
+  border: 2px solid rgba(115, 55, 255, 0.2);
+  box-shadow: 0 16px 48px rgba(115, 55, 255, 0.12);
+  background: linear-gradient(135deg, rgba(115, 55, 255, 0.03), rgba(185, 141, 255, 0.03));
+}
+
+.slide.active .problem-card {
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+.slide.active .solution-card {
+  animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+}
+
+@keyframes cardFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.problem-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.solution-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 64px rgba(115, 55, 255, 0.2);
+  border-color: rgba(115, 55, 255, 0.3);
+}
+
+.card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 700;
+  margin-bottom: 28px;
+  line-height: 1.2;
+}
+
+.problem-card .card-title {
+  color: var(--text);
+}
+
+.solution-card .card-title {
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-content {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Verdict icons for challenge slides */
+.verdict-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.verdict-icon {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.slide.active .verdict-icon {
+  animation: iconPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+}
+
+@keyframes iconPop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.verdict-icon.bad {
+  background: linear-gradient(135deg, rgba(255, 82, 82, 0.15), rgba(255, 121, 121, 0.1));
+  border: 3px solid rgba(211, 47, 47, 0.3);
+}
+
+.verdict-icon.bad svg {
+  width: 50px;
+  height: 50px;
+  color: #D32F2F;
+}
+
+.verdict-icon.good {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(129, 199, 132, 0.1));
+  border: 3px solid rgba(46, 125, 50, 0.3);
+}
+
+.verdict-icon.good svg {
+  width: 50px;
+  height: 50px;
+  color: #2E7D32;
+}
+
+/* Live Demo slide - exciting and fun */
+.demo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+.demo-badge {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  color: white;
+  padding: 12px 32px;
+  border-radius: 50px;
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.3);
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.demo-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(56px, 9vw, 110px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.demo-word {
+  display: inline-block;
+  background: linear-gradient(135deg, #7337FF, #B98DFF, #E3D7FF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: translateY(30px) rotate(-5deg);
+}
+
+.slide.active .demo-word:nth-child(1) {
+  animation: wordBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+}
+
+.slide.active .demo-word:nth-child(2) {
+  animation: wordBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s forwards;
+}
+
+.slide.active .demo-word:nth-child(3) {
+  animation: wordBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards;
+}
+
+.slide.active .demo-word:nth-child(4) {
+  animation: wordBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s forwards;
+}
+
+@keyframes wordBounce {
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.demo-subtitle {
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 400;
+  color: var(--text-muted);
+  max-width: 800px;
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+}
+
+.demo-features {
+  display: flex;
+  gap: 48px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.demo-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.slide.active .demo-feature:nth-child(1) {
+  animation: featurePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s forwards;
+}
+
+.slide.active .demo-feature:nth-child(2) {
+  animation: featurePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s forwards;
+}
+
+.slide.active .demo-feature:nth-child(3) {
+  animation: featurePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s forwards;
+}
+
+@keyframes featurePop {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.demo-feature-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--primary);
+  stroke-width: 2;
+  filter: drop-shadow(0 4px 12px rgba(115, 55, 255, 0.2));
+}
+
+.demo-feature-text {
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* How Models Work slide */
+.models-explanation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  margin-top: 60px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.models-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.models-step {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(115, 55, 255, 0.2);
+  border-radius: 24px;
+  padding: 32px 28px;
+  text-align: center;
+  min-width: 200px;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.slide.active .models-step:nth-child(1) {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+.slide.active .models-step:nth-child(3) {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+}
+
+.slide.active .models-step:nth-child(5) {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+}
+
+.models-step-number {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  color: white;
+  border-radius: 50%;
+}
+
+.models-step-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.models-step-desc {
+  font-size: clamp(14px, 1.5vw, 18px);
+  color: var(--text-muted);
+}
+
+.models-arrow {
+  font-size: 40px;
+  color: var(--primary);
+  font-weight: 300;
+  opacity: 0;
+}
+
+.slide.active .models-arrow:nth-child(2) {
+  animation: fadeIn 0.4s ease 0.6s forwards;
+}
+
+.slide.active .models-arrow:nth-child(4) {
+  animation: fadeIn 0.4s ease 0.8s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.models-key-insight {
+  background: linear-gradient(135deg, rgba(115, 55, 255, 0.08), rgba(185, 141, 255, 0.08));
+  border: 2px solid rgba(115, 55, 255, 0.2);
+  border-radius: 20px;
+  padding: 32px 48px;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.6;
+  color: var(--text);
+  text-align: center;
+  max-width: 900px;
+  opacity: 0;
+}
+
+.slide.active .models-key-insight {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.1s forwards;
+}
+
+.models-key-insight strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Conclusion slide */
+.conclusion-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1000px;
+}
+
+.conclusion-points {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.conclusion-point {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(115, 55, 255, 0.15);
+  border-radius: 20px;
+  padding: 24px 32px;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.slide.active .conclusion-point:nth-child(1) {
+  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+.slide.active .conclusion-point:nth-child(2) {
+  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+}
+
+.slide.active .conclusion-point:nth-child(3) {
+  animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+}
+
+.conclusion-number {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  color: white;
+  border-radius: 50%;
+}
+
+.conclusion-text {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+}
+
+/* Logo - Minimal, elegant, unobtrusive */
+.slide-logo {
+  position: absolute;
+  top: 40px;
+  right: 60px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.slide.active .slide-logo {
+  animation: logoGentleFade 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+@keyframes logoGentleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+
+.slide-logo img {
+  height: 32px;
+  width: auto;
+  filter: saturate(0.95) brightness(0.98);
+  transition: all 0.4s ease;
+}
+
+/* Responsive logo */
+@media (max-width: 1200px) {
+  .slide-logo {
+    top: 32px;
+    right: 48px;
+  }
+  
+  .slide-logo img {
+    height: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .slide-logo {
+    top: 24px;
+    right: 32px;
+  }
+  
+  .slide-logo img {
+    height: 24px;
+  }
+}
+
+/* Content stagger animations */
+.slide.active .label {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.slide.active h1,
+.slide.active h2 {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.slide.active .subtitle,
+.slide.active .body {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Split layout */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  width: 100%;
+  max-width: 1400px;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.split-left {
+  text-align: left;
+}
+
+.split-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Agenda list */
+.agenda-list {
+  list-style: none;
+  padding: 0;
+  margin: 40px 0 0 0;
+}
+
+.agenda-list li {
+  font-size: clamp(22px, 2.5vw, 36px);
+  font-weight: 500;
+  color: var(--text);
+  padding: 24px 0;
+  border-bottom: 2px solid rgba(227, 215, 255, 0.4);
+  position: relative;
+  padding-left: 48px;
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+.slide.active .agenda-list li:nth-child(1) { animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+.slide.active .agenda-list li:nth-child(2) { animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+.slide.active .agenda-list li:nth-child(3) { animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both; }
+.slide.active .agenda-list li:nth-child(4) { animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both; }
+.slide.active .agenda-list li:nth-child(5) { animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both; }
+.slide.active .agenda-list li:nth-child(6) { animation: slideInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both; }
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.agenda-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  border-radius: 50%;
+}
+
+/* Abstract shape */
+.abstract-shape {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, rgba(115, 55, 255, 0.1), rgba(185, 141, 255, 0.15));
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0;
+  animation: shapeFloat 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards,
+             shapePulse 6s ease-in-out 1.4s infinite;
+}
+
+@keyframes shapeFloat {
+  to { opacity: 1; }
+}
+
+@keyframes shapePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Framework grid */
+.framework-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  width: 100%;
+  max-width: 1400px;
+  margin-top: 60px;
+}
+
+@media (max-width: 1024px) {
+  .framework-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Framework card */
+.framework-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(227, 215, 255, 0.6);
+  border-radius: 32px;
+  padding: 48px 40px;
+  text-align: center;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.framework-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(115, 55, 255, 0.05), rgba(185, 141, 255, 0.05));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.framework-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  border-color: var(--secondary);
+  box-shadow: 0 32px 80px rgba(115, 55, 255, 0.2);
+}
+
+.framework-card:hover::before {
+  opacity: 1;
+}
+
+.framework-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.framework-icon-small {
+  width: 44px;
+  height: 44px;
+  color: var(--primary);
+  stroke-width: 2;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.framework-card:hover .framework-icon-small {
+  color: var(--secondary);
+  transform: scale(1.15);
+}
+
+.framework-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+
+.framework-tagline {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: clamp(15px, 1.5vw, 19px);
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+/* Framework breakdown layouts */
+.framework-breakdown {
+  display: grid;
+  gap: 32px;
+  width: 100%;
+  max-width: 1400px;
+  margin-top: 60px;
+}
+
+.framework-breakdown.ace {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.framework-breakdown.cost {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.framework-breakdown.risen {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+@media (max-width: 1200px) {
+  .framework-breakdown.ace,
+  .framework-breakdown.cost,
+  .framework-breakdown.risen {
+    grid-template-columns: 1fr;
+  }
+}
+
+.framework-column {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(227, 215, 255, 0.5);
+  border-radius: 24px;
+  padding: 32px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.slide.active .framework-column:nth-child(1) { animation: columnFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards; }
+.slide.active .framework-column:nth-child(2) { animation: columnFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards; }
+.slide.active .framework-column:nth-child(3) { animation: columnFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards; }
+.slide.active .framework-column:nth-child(4) { animation: columnFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards; }
+.slide.active .framework-column:nth-child(5) { animation: columnFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards; }
+
+@keyframes columnFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.framework-column::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  border-radius: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.framework-column:hover::before {
+  opacity: 0.15;
+}
+
+.framework-letter {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  border: 3px solid;
+  border-image: linear-gradient(135deg, #7337FF, #B98DFF) 1;
+  border-radius: 50%;
+  position: relative;
+}
+
+.framework-letter::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  opacity: 0;
+  filter: blur(12px);
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.framework-column:hover .framework-letter::after {
+  opacity: 0.3;
+}
+
+.framework-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.framework-desc {
+  font-size: clamp(14px, 1.4vw, 18px);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Example prompt with highlights */
+.example-prompt {
+  background: white;
+  border: 2px solid rgba(227, 215, 255, 0.6);
+  border-radius: 24px;
+  padding: 40px 48px;
+  max-width: 1200px;
+  margin-top: 48px;
+  box-shadow: 0 16px 48px rgba(115, 55, 255, 0.1);
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.7;
+  color: var(--text);
+  position: relative;
+  opacity: 0;
+}
+
+.slide.active .example-prompt {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
+}
+
+.example-prompt .highlight {
+  position: relative;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.highlight-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+  color: var(--primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-right: 6px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Consistent purple highlights for all frameworks */
+.example-prompt .highlight-a,
+.example-prompt .highlight-c,
+.example-prompt .highlight-e,
+.example-prompt .highlight-c-cost,
+.example-prompt .highlight-o,
+.example-prompt .highlight-s,
+.example-prompt .highlight-t,
+.example-prompt .highlight-r,
+.example-prompt .highlight-i,
+.example-prompt .highlight-e-risen,
+.example-prompt .highlight-n {
+  background: linear-gradient(135deg, rgba(115, 55, 255, 0.12), rgba(185, 141, 255, 0.12));
+  color: var(--primary);
+}
+
+.example-prompt .highlight:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(115, 55, 255, 0.2);
+}
+
+/* Challenge comparison container */
+.challenge-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 60px;
+  max-width: 1400px;
+  width: 100%;
+}
+
+.challenge-box {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border: 3px solid;
+  border-radius: 24px;
+  padding: 40px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.slide.active .challenge-box:nth-child(1) {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.slide.active .challenge-box:nth-child(2) {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+.challenge-box.bad {
+  border-color: rgba(255, 100, 100, 0.4);
+  background: rgba(255, 245, 245, 0.9);
+}
+
+.challenge-box.good {
+  border-color: rgba(115, 55, 255, 0.4);
+  background: rgba(250, 247, 255, 0.9);
+}
+
+.challenge-label {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.challenge-box.bad .challenge-label {
+  background: linear-gradient(135deg, rgba(255, 100, 100, 0.15), rgba(255, 150, 150, 0.1));
+  color: #D32F2F;
+}
+
+.challenge-box.good .challenge-label {
+  background: linear-gradient(135deg, rgba(115, 55, 255, 0.15), rgba(185, 141, 255, 0.1));
+  color: #7337FF;
+}
+
+.challenge-prompt-text {
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.7;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.challenge-box.good .challenge-prompt-text {
+  font-weight: 600;
+}
+
+/* Challenge prompt box */
+.prompt-box {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(227, 215, 255, 0.6);
+  border-radius: 28px;
+  padding: 60px 80px;
+  max-width: 1000px;
+  margin-top: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.prompt-box::before {
+  content: '"';
+  position: absolute;
+  top: -40px;
+  left: 40px;
+  font-size: 200px;
+  font-family: 'Poppins', serif;
+  font-weight: 900;
+  color: rgba(115, 55, 255, 0.04);
+  pointer-events: none;
+}
+
+.prompt-text {
+  font-size: clamp(24px, 3vw, 40px);
+  font-weight: 600;
+  color: var(--text);
+  font-style: italic;
+  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+}
+
+.prompt-instruction {
+  font-size: clamp(18px, 2vw, 26px);
+  color: var(--text-muted);
+  margin-top: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Improved answer */
+.answer-box {
+  background: white;
+  border-left: 6px solid var(--primary);
+  border-radius: 20px;
+  padding: 48px 56px;
+  max-width: 1000px;
+  margin-top: 60px;
+  box-shadow: 0 20px 60px rgba(115, 55, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.answer-box::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(115, 55, 255, 0.08);
+}
+
+.answer-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.answer-text {
+  font-size: clamp(20px, 2.2vw, 32px);
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+/* Improved prompt boxes with highlights */
+.improved-prompt-box {
+  background: white;
+  border: 2px solid rgba(227, 215, 255, 0.6);
+  border-radius: 24px;
+  padding: 40px 48px;
+  max-width: 1100px;
+  margin-top: 48px;
+  box-shadow: 0 16px 48px rgba(115, 55, 255, 0.1);
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.7;
+  color: var(--text);
+  position: relative;
+  opacity: 0;
+}
+
+.slide.active .improved-prompt-box {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+}
+
+.improved-prompt-box .highlight-part {
+  position: relative;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+  margin: 2px 0;
+}
+
+.improved-prompt-box .highlight-part.role {
+  background: linear-gradient(135deg, rgba(115, 55, 255, 0.12), rgba(115, 55, 255, 0.08));
+  border-left: 4px solid #7337FF;
+}
+
+.improved-prompt-box .highlight-part.input {
+  background: linear-gradient(135deg, rgba(185, 141, 255, 0.12), rgba(185, 141, 255, 0.08));
+  border-left: 4px solid #B98DFF;
+}
+
+.improved-prompt-box .highlight-part.steps {
+  background: linear-gradient(135deg, rgba(227, 215, 255, 0.15), rgba(227, 215, 255, 0.1));
+  border-left: 4px solid #E3D7FF;
+}
+
+.improved-prompt-box .highlight-part.output {
+  background: linear-gradient(135deg, rgba(115, 55, 255, 0.1), rgba(185, 141, 255, 0.05));
+  border-left: 4px solid #9D6FFF;
+}
+
+.improved-prompt-box .highlight-part:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(115, 55, 255, 0.15);
+}
+
+/* Quote card */
+.quote-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(30px);
+  border: 2px solid rgba(227, 215, 255, 0.6);
+  border-radius: 40px;
+  padding: 80px 100px;
+  max-width: 1200px;
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(115, 55, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(115, 55, 255, 0.03), transparent);
+  transform: rotate(45deg);
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-50%) rotate(45deg); }
+  50% { transform: translateX(50%) rotate(45deg); }
+}
+
+.quote-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  position: relative;
+  z-index: 1;
+}
+
+.quote-subtext {
+  font-size: clamp(20px, 2.5vw, 32px);
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-top: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  z-index: 1000;
+  pointer-events: auto;
+}
+
+.btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid rgba(227, 215, 255, 0.6);
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7337FF, #B98DFF);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.btn:hover {
+  transform: scale(1.15);
+  border-color: var(--primary);
+  box-shadow: 0 16px 48px rgba(115, 55, 255, 0.3);
+}
+
+.btn:hover::before {
+  opacity: 1;
+}
+
+.btn:hover span {
+  color: white;
+}
+
+.btn:focus,
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.15), 0 0 0 0 rgba(115, 55, 255, 0);
+}
+
+.btn span {
+  position: relative;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+/* Slide indicator */
+.indicator {
+  position: fixed;
+  bottom: 60px;
+  right: 60px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: white;
+  padding: 12px 24px;
+  border-radius: 24px;
+  border: 2px solid rgba(227, 215, 255, 0.6);
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.1);
+  z-index: 1000;
+}
+
+/* Progress dots - hidden */
+.dots {
+  display: none;
+}
+
+/* Floating particles */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: radial-gradient(circle, rgba(115, 55, 255, 0.4), transparent);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.slide.active .particle {
+  animation: particleFloat var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(var(--x-offset));
+    opacity: 0;
+  }
+}
+
+/* Glow effects */
+.glow-text {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.glow-text:hover {
+  text-shadow: 0 0 20px rgba(115, 55, 255, 0.5),
+               0 0 40px rgba(115, 55, 255, 0.3);
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(40px) saturate(180%);
+  border: 2px solid rgba(227, 215, 255, 0.5);
+  border-radius: 40px;
+  padding: 80px;
+  box-shadow: 0 32px 80px rgba(115, 55, 255, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  max-width: 1100px;
+}
+
+/* Hide scrollbar */
+body::-webkit-scrollbar {
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+<!-- Slide 1: Hero -->
+<section class="slide active">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">AI ENABLEMENT</div>
+    <h1 class="hero-title">
+      <span class="hero-title-line glow-text">AI Learning</span>
+      <br>
+      <span class="hero-title-line glow-text">Prompting Skills</span>
+    </h1>
+    <div class="hero-description">Master the art of effective AI communication</div>
+  </div>
+</section>
+
+<!-- Slide 2: Agenda -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="split">
+    <div class="split-left">
+      <div class="label">OVERVIEW</div>
+      <h2>What We'll Cover</h2>
+      <ul class="agenda-list">
+        <li>Introduction</li>
+        <li>Understanding Prompting</li>
+        <li>Frameworks</li>
+        <li>Prompt Challenge</li>
+        <li>Live Demo</li>
+        <li>Conclusion</li>
+      </ul>
+    </div>
+    <div class="split-right">
+      <div class="abstract-shape"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 3: What is Prompting? -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="definition-container">
+    <div class="label">DEFINITION</div>
+    <h2>What is <span class="accent glow-text">Prompting?</span></h2>
+    <div class="definition-card">
+      <div class="definition-text">
+        Prompting is how humans instruct AI<br>
+        <strong>structured, deliberate, and clear.</strong>
+      </div>
+    </div>
+    <div class="definition-highlights">
+      <div class="highlight-item">
+        <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <div class="highlight-label">Clear Communication</div>
+      </div>
+      <div class="highlight-item">
+        <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <div class="highlight-label">Precise Instructions</div>
+      </div>
+      <div class="highlight-item">
+        <svg class="highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <div class="highlight-label">Better Results</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 4: Why It Matters -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">IMPORTANCE</div>
+  <h2>Why It <span class="accent glow-text">Matters</span></h2>
+  <div class="why-matters-grid">
+    <div class="problem-card">
+      <h3 class="card-title">The Problem</h3>
+      <div class="card-content">
+        Vague instructions lead to wasted time and unclear results.
+      </div>
+    </div>
+    <div class="solution-card">
+      <h3 class="card-title">The Solution</h3>
+      <div class="card-content">
+        Strong prompts save time and improve accuracy.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 5: How Models Work -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">UNDERSTANDING AI</div>
+  <h2>How Do <span class="accent glow-text">Models Work?</span></h2>
+  
+  <div class="models-explanation">
+    <div class="models-flow">
+      <div class="models-step">
+        <div class="models-step-number">1</div>
+        <div class="models-step-title">You Provide Input</div>
+        <div class="models-step-desc">Your prompt is the instruction</div>
+      </div>
+      <div class="models-arrow">→</div>
+      <div class="models-step">
+        <div class="models-step-number">2</div>
+        <div class="models-step-title">AI Processes</div>
+        <div class="models-step-desc">Model analyzes patterns</div>
+      </div>
+      <div class="models-arrow">→</div>
+      <div class="models-step">
+        <div class="models-step-number">3</div>
+        <div class="models-step-title">You Get Output</div>
+        <div class="models-step-desc">Response based on your input</div>
+      </div>
+    </div>
+    
+    <div class="models-key-insight">
+      <strong>Key Insight:</strong> Better input = Better output. The quality of your prompt directly impacts the quality of the response.
+    </div>
+  </div>
+</section>
+
+<!-- Slide 6: Frameworks Intro -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">FRAMEWORKS</div>
+  <h2>Three Structures for<br><span class="accent glow-text">Powerful Prompts</span></h2>
+  <div class="framework-grid">
+    <div class="framework-card">
+      <div class="framework-header">
+        <svg class="framework-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="13 17 18 12 13 7"></polyline>
+          <polyline points="6 17 11 12 6 7"></polyline>
+        </svg>
+      </div>
+      <div class="framework-name">A.C.E</div>
+      <div class="framework-tagline">Fast, easy to remember, great for short tasks</div>
+    </div>
+    <div class="framework-card">
+      <div class="framework-header">
+        <svg class="framework-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </div>
+      <div class="framework-name">C.O.S.T</div>
+      <div class="framework-tagline">Efficient and provides good results</div>
+    </div>
+    <div class="framework-card">
+      <div class="framework-header">
+        <svg class="framework-icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+      </div>
+      <div class="framework-name">R.I.S.E.N</div>
+      <div class="framework-tagline">Most comprehensive and powerful approach</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7: A.C.E Framework -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">FRAMEWORK 1</div>
+  <h2><span class="accent glow-text">A.C.E</span></h2>
+  
+  <div class="framework-breakdown ace">
+    <div class="framework-column">
+      <div class="framework-letter">A</div>
+      <div class="framework-label">Action</div>
+      <div class="framework-desc">What you want the model to do</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">C</div>
+      <div class="framework-label">Context</div>
+      <div class="framework-desc">Relevant background or audience</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">E</div>
+      <div class="framework-label">Expectation</div>
+      <div class="framework-desc">Define the output or focus</div>
+    </div>
+  </div>
+  
+  <div class="example-prompt">
+    <span class="highlight highlight-a"><span class="highlight-badge">A</span>Summarize this email</span> from <span class="highlight highlight-c"><span class="highlight-badge">C</span>the project manager to the design team.</span> <span class="highlight highlight-e"><span class="highlight-badge">E</span>Focus on next steps and key deadlines.</span>
+  </div>
+</section>
+
+<!-- Slide 7: C.O.S.T Framework -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">FRAMEWORK 2</div>
+  <h2><span class="accent glow-text">C.O.S.T</span></h2>
+  
+  <div class="framework-breakdown cost">
+    <div class="framework-column">
+      <div class="framework-letter">C</div>
+      <div class="framework-label">Context</div>
+      <div class="framework-desc">Background information</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">O</div>
+      <div class="framework-label">Objective</div>
+      <div class="framework-desc">Define the task or goal</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">S</div>
+      <div class="framework-label">Style</div>
+      <div class="framework-desc">Desired format or layout</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">T</div>
+      <div class="framework-label">Tone</div>
+      <div class="framework-desc">Voice or writing style</div>
+    </div>
+  </div>
+  
+  <div class="example-prompt">
+    <span class="highlight highlight-c"><span class="highlight-badge">C</span>For our leadership team meeting,</span> <span class="highlight highlight-o"><span class="highlight-badge">O</span>summarize the quarterly performance report</span> into <span class="highlight highlight-s"><span class="highlight-badge">S</span>five bullet points with bold headers</span> using a <span class="highlight highlight-t"><span class="highlight-badge">T</span>professional tone.</span>
+  </div>
+</section>
+
+<!-- Slide 8: R.I.S.E.N Framework -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">FRAMEWORK 3</div>
+  <h2><span class="accent glow-text">R.I.S.E.N</span></h2>
+  
+  <div class="framework-breakdown risen">
+    <div class="framework-column">
+      <div class="framework-letter">R</div>
+      <div class="framework-label">Role</div>
+      <div class="framework-desc">Assign a role to AI</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">I</div>
+      <div class="framework-label">Input</div>
+      <div class="framework-desc">Information provided</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">S</div>
+      <div class="framework-label">Steps</div>
+      <div class="framework-desc">Process to follow</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">E</div>
+      <div class="framework-label">Expected Output</div>
+      <div class="framework-desc">Output delivery format</div>
+    </div>
+    <div class="framework-column">
+      <div class="framework-letter">N</div>
+      <div class="framework-label">Notes</div>
+      <div class="framework-desc">Constraints or focus</div>
+    </div>
+  </div>
+  
+  <div class="example-prompt">
+    <span class="highlight highlight-r"><span class="highlight-badge">R</span>You are a business development manager.</span> <span class="highlight highlight-i"><span class="highlight-badge">I</span>Our client is an energy company that spent $2M on operations last quarter. Our analytics platform reduced similar clients' costs by 35%.</span> <span class="highlight highlight-s"><span class="highlight-badge">S</span>Draft a proposal that first explains their current cost challenge, then shows how our analytics reduce costs, then provides ROI examples.</span> <span class="highlight highlight-e-risen"><span class="highlight-badge">E</span>Deliver as a 3-paragraph executive summary.</span> <span class="highlight highlight-n"><span class="highlight-badge">N</span>Keep it under 300 words.</span>
+  </div>
+</section>
+
+<!-- Slide 9: Challenge Cover -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">INTERACTIVE ACTIVITY</div>
+  <h1 class="glow-text"><span class="accent">The Prompt</span><br>Challenge</h1>
+  <div class="subtitle" style="margin-top: 40px;">Can you spot the difference between vague and powerful prompts?</div>
+  <div class="glass-panel" style="margin-top: 60px; padding: 60px; max-width: 900px;">
+    <div class="body" style="font-size: clamp(18px, 2vw, 26px);">
+      Test your understanding across three rounds.<br>
+      Each challenge reveals what makes a prompt <strong>truly effective</strong>.
+    </div>
+  </div>
+</section>
+
+<!-- Slide 10: Challenge Round 1 - Question -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">CHALLENGE · ROUND 1</div>
+  <h2>Is This a <span class="accent glow-text">Good Prompt?</span></h2>
+  
+  <div class="prompt-box">
+    <div class="prompt-text">"Summarize this report."</div>
+  </div>
+</section>
+
+<!-- Slide 11: Challenge Round 1 - Answer -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">CHALLENGE · ROUND 1</div>
+  <div class="verdict-container">
+    <div class="verdict-icon bad">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </div>
+    <h2><span style="color: #D32F2F;">Bad Prompt</span> — Here's Better</h2>
+  </div>
+  
+  <div class="improved-prompt-box">
+    <span class="highlight-part role">You are a research analyst.</span> <span class="highlight-part steps">Summarize this 3-page financial report into 5 key insights</span> <span class="highlight-part output">with supporting data.</span>
+  </div>
+  
+  <div class="body" style="margin-top: 32px; font-size: clamp(16px, 1.8vw, 22px); color: var(--text-muted); max-width: 900px;">
+    <strong>What was missing:</strong> Role definition, specific context, and clear output expectations.
+  </div>
+</section>
+
+<!-- Slide 12: Challenge Round 2 - Question -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">CHALLENGE · ROUND 2</div>
+  <h2>Is This a <span class="accent glow-text">Good Prompt?</span></h2>
+  
+  <div class="prompt-box">
+    <div class="prompt-text">"Write a short, polite email to remind a client about tomorrow's meeting. Include the meeting time and thank them for confirming."</div>
+  </div>
+</section>
+
+<!-- Slide 13: Challenge Round 2 - Answer -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">CHALLENGE · ROUND 2</div>
+  <div class="verdict-container">
+    <div class="verdict-icon good">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h2><span style="color: #2E7D32;">Good Prompt!</span></h2>
+  </div>
+  
+  <div class="body" style="margin-top: 48px; font-size: clamp(18px, 2vw, 26px); color: var(--text); max-width: 900px; text-align: center;">
+    This prompt is clear, specific, and includes tone, action, and what to include. Well done!
+  </div>
+</section>
+
+<!-- Slide 14: Challenge Round 3 - Question -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">CHALLENGE · ROUND 3</div>
+  <h2>Is This a <span class="accent glow-text">Good Prompt?</span></h2>
+  
+  <div class="prompt-box">
+    <div class="prompt-text">"You are a market analyst. Provide insights on our competitors and how we can improve our positioning."</div>
+  </div>
+</section>
+
+<!-- Slide 15: Challenge Round 3 - Answer -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">CHALLENGE · ROUND 3</div>
+  <div class="verdict-container">
+    <div class="verdict-icon bad">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </div>
+    <h2><span style="color: #D32F2F;">Bad Prompt</span> — Here's Better</h2>
+  </div>
+  
+  <div class="improved-prompt-box">
+    <span class="highlight-part role">You are a market analyst.</span> <span class="highlight-part input">Analyze our top 3 competitors in the enterprise software space.</span> <span class="highlight-part steps">Compare their pricing, features, and market positioning to ours.</span> <span class="highlight-part output">Provide 5 specific recommendations to improve our competitive positioning, with rationale for each.</span>
+  </div>
+  
+  <div class="body" style="margin-top: 32px; font-size: clamp(16px, 1.8vw, 22px); color: var(--text-muted); max-width: 900px;">
+    <strong>What was missing:</strong> Specific scope, structured approach, and clear deliverable format.
+  </div>
+</section>
+
+<!-- Slide 16: Challenge Round 4 - Question -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">CHALLENGE · ROUND 4</div>
+  <h2>Is This a <span class="accent glow-text">Good Prompt?</span></h2>
+  
+  <div class="prompt-box">
+    <div class="prompt-text">"Act as a business development manager. Draft a 3-paragraph proposal for a potential client in the energy sector explaining how our AI-driven analytics can help them reduce operational costs. Keep it persuasive but formal."</div>
+  </div>
+</section>
+
+<!-- Slide 17: Challenge Round 4 - Answer -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="label">CHALLENGE · ROUND 4</div>
+  <div class="verdict-container">
+    <div class="verdict-icon good">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h2><span style="color: #2E7D32;">Excellent Prompt!</span></h2>
+  </div>
+  
+  <div class="body" style="margin-top: 48px; font-size: clamp(18px, 2vw, 26px); color: var(--text); max-width: 900px; text-align: center;">
+    This prompt has it all: clear role, specific audience, defined structure (3 paragraphs), clear objective, and tone guidance. Perfect!
+  </div>
+</section>
+
+<!-- Slide 18: Live Demo -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="demo-container">
+    <div class="demo-badge">LIVE DEMONSTRATION</div>
+    <h1 class="demo-title">
+      <span class="demo-word">Let's</span>
+      <span class="demo-word">See</span>
+      <span class="demo-word">It</span>
+      <span class="demo-word">Work</span>
+    </h1>
+    <div class="demo-subtitle">
+      Watch how the right prompt transforms AI responses in real-time
+    </div>
+    <div class="demo-features">
+      <div class="demo-feature">
+        <svg class="demo-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+          <polyline points="17 6 23 6 23 12"></polyline>
+        </svg>
+        <div class="demo-feature-text">Before & After</div>
+      </div>
+      <div class="demo-feature">
+        <svg class="demo-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <div class="demo-feature-text">Real Examples</div>
+      </div>
+      <div class="demo-feature">
+        <svg class="demo-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <div class="demo-feature-text">Live Results</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 19: Conclusion -->
+<section class="slide">
+  <div class="slide-logo">
+    <img src="https://solutionsplus.ae/wp-content/uploads/2023/02/Solutions-Logo.png" alt="Solutions+">
+  </div>
+  <div class="conclusion-container">
+    <div class="label">KEY TAKEAWAY</div>
+    <h1 style="margin-bottom: 40px;">
+      Master Your <span class="accent glow-text">Prompts</span>,<br>
+      Master Your <span class="accent glow-text">Results</span>
+    </h1>
+    <div class="conclusion-points">
+      <div class="conclusion-point">
+        <div class="conclusion-number">1</div>
+        <div class="conclusion-text">Structure beats vagueness every time</div>
+      </div>
+      <div class="conclusion-point">
+        <div class="conclusion-number">2</div>
+        <div class="conclusion-text">Use frameworks to guide your thinking</div>
+      </div>
+      <div class="conclusion-point">
+        <div class="conclusion-number">3</div>
+        <div class="conclusion-text">Practice makes perfect prompts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="btn prev"><span>←</span></button>
+  <button class="btn next"><span>→</span></button>
+</div>
+
+<!-- Slide indicator -->
+<div class="indicator">
+  <span class="current">1</span> / <span class="total">19</span>
+</div>
+
+<!-- Progress dots -->
+<div class="dots"></div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const dotsContainer = document.querySelector('.dots');
+const currentEl = document.querySelector('.current');
+const totalEl = document.querySelector('.total');
+let index = 0;
+let isTransitioning = false;
+
+// Create dots
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = i === 0 ? 'dot active' : 'dot';
+  dot.onclick = () => go(i);
+  dotsContainer.appendChild(dot);
+});
+
+totalEl.textContent = slides.length;
+
+function updateDots() {
+  document.querySelectorAll('.dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === index);
+  });
+}
+
+function go(i) {
+  if (i === index || i < 0 || i >= slides.length || isTransitioning) return;
+  
+  isTransitioning = true;
+  
+  const old = slides[index];
+  const nxt = slides[i];
+  
+  old.classList.remove('active');
+  old.classList.add('exit');
+  
+  setTimeout(() => {
+    old.classList.remove('exit');
+    nxt.classList.add('active');
+    index = i;
+    currentEl.textContent = index + 1;
+    updateDots();
+    isTransitioning = false;
+  }, 300);
+}
+
+function next() {
+  go(Math.min(index + 1, slides.length - 1));
+}
+
+function prev() {
+  go(Math.max(index - 1, 0));
+}
+
+document.querySelector('.next').onclick = next;
+document.querySelector('.prev').onclick = prev;
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    next();
+  }
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prev();
+  }
+});
+
+// Touch support
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  if (touchEndX < touchStartX - 50) next();
+  if (touchEndX > touchStartX + 50) prev();
+});
+
+// Preload next slide
+setInterval(() => {
+  if (index < slides.length - 1) {
+    slides[index + 1].style.willChange = 'transform, opacity';
+  }
+}, 100);
+</script>
+</body>
+</html>
+

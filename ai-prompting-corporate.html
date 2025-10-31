@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AI Learning Prompting Skills — Corporate Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-white: #FFFFFF;
+  --primary-accent: #7337FF;
+  --secondary-accent: #B98DFF;
+  --tertiary-accent: #E3D7FF;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--text-primary);
+  background: var(--bg-white);
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Slide container */
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 3vmin;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  inset: 3vmin;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 80px 100px 100px;
+  background: var(--bg-white);
+  border: 2px solid var(--tertiary-accent);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateZ(0) scale(0.98);
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.4s;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateZ(0) scale(1);
+}
+
+.slide.exit-left {
+  transform: translateX(-2%) translateZ(0) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.slide.exit-right {
+  transform: translateX(2%) translateZ(0) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Typography */
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(44px, 5vw, 72px);
+  margin: 0 0 16px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.accent-text {
+  color: var(--primary-accent);
+}
+
+.underline-accent {
+  position: relative;
+  display: inline-block;
+}
+
+.underline-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+  border-radius: 2px;
+}
+
+.subtitle {
+  font-size: clamp(18px, 1.8vw, 28px);
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  max-width: 900px;
+}
+
+.h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 3vw, 42px);
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: clamp(20px, 2.2vw, 32px);
+  margin: 0 0 12px;
+  color: var(--primary-accent);
+  letter-spacing: -0.01em;
+}
+
+.body-text {
+  font-size: clamp(17px, 1.6vw, 24px);
+  line-height: 1.7;
+  color: var(--text-primary);
+  font-weight: 400;
+  max-width: 1100px;
+}
+
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--primary-accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Header brand bar */
+.brandbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  height: 36px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: white;
+  letter-spacing: 0.05em;
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--primary-accent);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid var(--tertiary-accent);
+  background: white;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* Cards and Grids */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.cols-2 { grid-template-columns: 1fr 1fr; }
+.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 1080px) {
+  .cols-2, .cols-3 { grid-template-columns: 1fr; }
+}
+
+.card {
+  padding: 32px;
+  border-radius: 20px;
+  border: 2px solid var(--tertiary-accent);
+  background: white;
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--secondary-accent);
+  box-shadow: 0 12px 32px rgba(115, 55, 255, 0.2);
+}
+
+.framework-card {
+  background: linear-gradient(135deg, #FDFBFF 0%, #F8F5FF 100%);
+  border: 2px solid var(--tertiary-accent);
+  padding: 40px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.framework-card:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--secondary-accent);
+  box-shadow: 0 12px 32px rgba(115, 55, 255, 0.2);
+}
+
+.framework-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  color: var(--primary-accent);
+  margin-bottom: 12px;
+}
+
+.framework-meaning {
+  font-size: clamp(18px, 1.8vw, 24px);
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.framework-purpose {
+  font-size: clamp(16px, 1.5vw, 20px);
+  color: var(--text-primary);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Breakdown section */
+.breakdown {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.breakdown-item {
+  padding: 20px 24px;
+  background: white;
+  border-left: 4px solid var(--primary-accent);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(115, 55, 255, 0.08);
+}
+
+.breakdown-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary-accent);
+  margin-bottom: 6px;
+}
+
+.breakdown-desc {
+  font-size: 16px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* Bullet lists */
+ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+li {
+  margin: 20px 0;
+  padding-left: 40px;
+  position: relative;
+  font-size: clamp(17px, 1.6vw, 24px);
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--primary-accent);
+  border-radius: 50%;
+}
+
+/* Challenge slides */
+.challenge-box {
+  background: linear-gradient(135deg, #FDFBFF 0%, #F8F5FF 100%);
+  border: 2px solid var(--tertiary-accent);
+  border-radius: 20px;
+  padding: 40px;
+  margin: 24px 0;
+}
+
+.challenge-prompt {
+  font-size: clamp(20px, 2vw, 28px);
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.challenge-instruction {
+  font-size: clamp(16px, 1.5vw, 22px);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.improved-prompt {
+  background: white;
+  border-left: 4px solid var(--primary-accent);
+  padding: 28px 32px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.1);
+  margin-top: 24px;
+}
+
+.improved-prompt-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.improved-prompt-text {
+  font-size: clamp(17px, 1.6vw, 23px);
+  color: var(--text-primary);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* Quote card */
+.quote-card {
+  background: linear-gradient(135deg, #FDFBFF 0%, #F8F5FF 100%);
+  border: 2px solid var(--tertiary-accent);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.1);
+  padding: 60px 80px;
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.quote-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 24px;
+}
+
+.quote-highlight {
+  color: var(--primary-accent);
+  font-weight: 800;
+}
+
+/* Divider */
+.divider {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--tertiary-accent), transparent);
+  margin: 32px 0;
+}
+
+/* Hero center layout */
+.hero-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Footer navigation */
+.footer {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  pointer-events: auto;
+}
+
+.btn {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  padding: 0;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background: white;
+  border: 2px solid var(--tertiary-accent);
+  color: var(--primary-accent);
+  box-shadow: 0 4px 16px rgba(115, 55, 255, 0.1);
+  transition: all 0.3s ease;
+  font-size: 22px;
+}
+
+.btn:hover {
+  background: var(--primary-accent);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(115, 55, 255, 0.25);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.slide-number {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 52px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+/* Accessible focus styles */
+.btn:focus-visible {
+  outline: 3px solid var(--primary-accent);
+  outline-offset: 4px;
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- Slide 1: Hero -->
+<section class="slide active">
+  <div class="hero-center">
+    <h1><span class="underline-accent">AI Learning</span><br>Prompting Skills</h1>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 1 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 2: Agenda -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Agenda</div>
+    </div>
+  </div>
+  
+  <h1>What We'll <span class="accent-text">Cover</span></h1>
+  <div class="divider"></div>
+  
+  <ul>
+    <li>Introduction</li>
+    <li>Understanding Prompting</li>
+    <li>Prompt Frameworks</li>
+    <li>Prompt Challenge</li>
+    <li>Live Demo</li>
+    <li>Conclusion</li>
+  </ul>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 2 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 3: What is Prompting? -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Definition</div>
+    </div>
+  </div>
+  
+  <h1>What is <span class="accent-text">Prompting?</span></h1>
+  <div class="divider"></div>
+  
+  <div class="card" style="max-width: 1100px; margin: 0 auto;">
+    <div class="body-text">
+      Prompting is the structured way we communicate with AI systems. The precision of your prompt determines how well an AI understands your intent and delivers meaningful results.
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 3 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 4: Why is Prompting Important? -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Importance</div>
+    </div>
+  </div>
+  
+  <h1>Why It <span class="accent-text">Matters</span></h1>
+  <div class="divider"></div>
+  
+  <div class="grid cols-2" style="margin-top: 40px;">
+    <div class="card">
+      <div class="h2">The Problem</div>
+      <div class="body-text">Vague instructions lead to wasted time and unclear results.</div>
+    </div>
+    <div class="card">
+      <div class="h2">The Solution</div>
+      <div class="body-text">Strong prompts save time and improve accuracy.</div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 4 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 5: How Do AI Models Work? -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Mechanics</div>
+    </div>
+  </div>
+  
+  <h1>How Do AI Models <span class="accent-text">Work?</span></h1>
+  <div class="divider"></div>
+  
+  <div class="card" style="max-width: 1100px; margin: 0 auto;">
+    <div class="body-text">
+      AI models don't think — they predict. They generate responses based on the probability of what comes next in a sequence. A strong prompt defines boundaries, ensures focus, and influences the overall quality of the AI's reasoning.
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 5 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 6: Prompting Frameworks Intro -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Frameworks</div>
+    </div>
+  </div>
+  
+  <h1>Prompting <span class="accent-text">Frameworks</span></h1>
+  <div class="divider"></div>
+  
+  <div class="card" style="max-width: 1000px; margin: 0 auto;">
+    <div class="h2" style="margin-bottom: 20px;">Three Structured Approaches</div>
+    <div class="body-text">
+      Let's explore three proven frameworks for building effective prompts. Each framework is designed for different scenarios and levels of complexity.
+    </div>
+  </div>
+  
+  <div class="grid cols-3" style="margin-top: 40px;">
+    <div class="card">
+      <div class="h3">A.C.E</div>
+      <div class="subtitle" style="font-size: 16px;">Fast, easy to remember, great for short tasks</div>
+    </div>
+    <div class="card">
+      <div class="h3">C.O.S.T</div>
+      <div class="subtitle" style="font-size: 16px;">Efficient and provides good results</div>
+    </div>
+    <div class="card">
+      <div class="h3">R.I.S.E.N</div>
+      <div class="subtitle" style="font-size: 16px;">Efficient and provides good results</div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 6 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 7: A.C.E Framework -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Framework 1</div>
+    </div>
+  </div>
+  
+  <h1><span class="accent-text">A.C.E</span> Framework</h1>
+  <div class="framework-meaning">Action – Context – Expectation</div>
+  <div class="divider"></div>
+  
+  <div class="framework-purpose" style="margin-bottom: 32px;">
+    Ideal for short, directive prompts like summaries or quick replies.
+  </div>
+  
+  <div class="breakdown">
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">1</span>A – Action</div>
+      <div class="breakdown-desc">What you want the model to do.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">2</span>C – Context</div>
+      <div class="breakdown-desc">Add relevant background or who it's for.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">3</span>E – Expectation</div>
+      <div class="breakdown-desc">Define the intended output or focus area.</div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 7 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 8: C.O.S.T Framework -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Framework 2</div>
+    </div>
+  </div>
+  
+  <h1><span class="accent-text">C.O.S.T</span> Framework</h1>
+  <div class="framework-meaning">Context – Objective – Style – Tone</div>
+  <div class="divider"></div>
+  
+  <div class="framework-purpose" style="margin-bottom: 32px;">
+    Used for structured or professional writing — reports, briefs, or summaries.
+  </div>
+  
+  <div class="breakdown">
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">1</span>C – Context</div>
+      <div class="breakdown-desc">Provide background information.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">2</span>O – Objective</div>
+      <div class="breakdown-desc">Define the task or goal.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">3</span>S – Style</div>
+      <div class="breakdown-desc">Specify the desired format or layout.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">4</span>T – Tone</div>
+      <div class="breakdown-desc">Set the desired voice or style.</div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 8 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 9: R.I.S.E.N Framework -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Framework 3</div>
+    </div>
+  </div>
+  
+  <h1><span class="accent-text">R.I.S.E.N</span> Framework</h1>
+  <div class="framework-meaning">Role – Input – Steps – Expected Output – Notes</div>
+  <div class="divider"></div>
+  
+  <div class="framework-purpose" style="margin-bottom: 32px;">
+    Best for long or multi-step tasks like emails, proposals, or content drafts.
+  </div>
+  
+  <div class="breakdown">
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">1</span>R – Role</div>
+      <div class="breakdown-desc">Assign a specific role to the AI.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">2</span>I – Input</div>
+      <div class="breakdown-desc">Describe what information it's working with.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">3</span>S – Steps</div>
+      <div class="breakdown-desc">Detail the process or structure to follow.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">4</span>E – Expected Output</div>
+      <div class="breakdown-desc">Define how the response should be delivered.</div>
+    </div>
+    <div class="breakdown-item">
+      <div class="breakdown-label"><span style="display: inline-block; width: 32px; height: 32px; border: 2px solid var(--primary-accent); border-radius: 6px; text-align: center; line-height: 28px; margin-right: 12px; font-weight: 800;">5</span>N – Notes</div>
+      <div class="breakdown-desc">Provide additional constraints or focus points.</div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 9 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 10: Prompt Challenge Round 1 -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Challenge</div>
+    </div>
+  </div>
+  
+  <h1>Prompt Challenge <span class="accent-text">— Round 1</span></h1>
+  <div class="divider"></div>
+  
+  <div class="challenge-box">
+    <div class="challenge-prompt">"Summarize this report."</div>
+    <div class="challenge-instruction">Ask the audience: What's missing or unclear?</div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 10 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 11: Prompt Challenge Round 1 Answer -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Challenge</div>
+    </div>
+  </div>
+  
+  <h1>Round 1 <span class="accent-text">— Answer</span></h1>
+  <div class="divider"></div>
+  
+  <div class="card" style="margin-bottom: 24px;">
+    <div class="h3" style="margin-bottom: 16px;">The Problem</div>
+    <div class="body-text">The prompt is too vague and lacks context.</div>
+  </div>
+  
+  <div class="improved-prompt">
+    <div class="improved-prompt-label">Improved Prompt</div>
+    <div class="improved-prompt-text">
+      You are a research analyst. Summarize this 3-page financial report into 5 key insights with supporting data.
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 11 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 12: Prompt Challenge Round 2 -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Challenge</div>
+    </div>
+  </div>
+  
+  <h1>Prompt Challenge <span class="accent-text">— Round 2</span></h1>
+  <div class="divider"></div>
+  
+  <div class="challenge-box">
+    <div class="challenge-prompt">"Write an email to remind a client about tomorrow's meeting."</div>
+    <div class="challenge-instruction">Ask the audience: How would you improve it?</div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 12 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 13: Prompt Challenge Round 2 Answer -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Challenge</div>
+    </div>
+  </div>
+  
+  <h1>Round 2 <span class="accent-text">— Answer</span></h1>
+  <div class="divider"></div>
+  
+  <div class="improved-prompt">
+    <div class="improved-prompt-label">Improved Prompt</div>
+    <div class="improved-prompt-text">
+      Write a concise, professional email reminding the client of tomorrow's 10 AM strategy meeting. Include agenda points and thank them for confirming attendance.
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 13 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 14: Prompt Challenge Round 3 -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Challenge</div>
+    </div>
+  </div>
+  
+  <h1>Prompt Challenge <span class="accent-text">— Round 3</span></h1>
+  <div class="divider"></div>
+  
+  <div class="challenge-box">
+    <div class="challenge-prompt">"Act as a business development manager. Draft a proposal for a potential client."</div>
+    <div class="challenge-instruction">Ask the audience: What's missing?</div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 14 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 15: Prompt Challenge Round 3 Answer -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Challenge</div>
+    </div>
+  </div>
+  
+  <h1>Round 3 <span class="accent-text">— Answer</span></h1>
+  <div class="divider"></div>
+  
+  <div class="improved-prompt">
+    <div class="improved-prompt-label">Improved Prompt</div>
+    <div class="improved-prompt-text">
+      You are a business development manager. Draft a 3-paragraph proposal for a potential client in the energy sector, explaining how our AI-driven analytics can help them reduce operational costs. Maintain a persuasive yet formal tone.
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 15 of 16</div>
+  </div>
+</section>
+
+<!-- Slide 16: Conclusion -->
+<section class="slide">
+  <div class="brandbar">
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div class="kicker">Conclusion</div>
+    </div>
+  </div>
+  
+  <div class="hero-center">
+    <div class="quote-card">
+      <div class="quote-text">
+        Prompting isn't about asking — <span class="quote-highlight">it's about directing.</span>
+      </div>
+      <div class="divider"></div>
+      <div class="body-text" style="margin-top: 24px;">
+        The clarity, tone, and structure of your instructions directly shape your results.
+      </div>
+      <div class="h3" style="margin-top: 40px; font-size: clamp(20px, 2vw, 28px);">
+        Strong prompts lead to strong outcomes.
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div></div>
+    <div class="nav">
+      <button class="btn prev" aria-label="Previous slide">←</button>
+      <button class="btn next" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-number">Slide 16 of 16</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+let index = 0;
+let isTransitioning = false;
+
+function go(i) {
+  if (i === index || i < 0 || i >= slides.length || isTransitioning) return;
+  
+  isTransitioning = true;
+  
+  const dir = i > index ? 'exit-left' : 'exit-right';
+  const old = slides[index];
+  const nxt = slides[i];
+  
+  old.classList.remove('active');
+  old.classList.add(dir);
+  
+  index = i;
+  nxt.classList.add('active');
+  
+  document.querySelectorAll('.slide-number').forEach((el) => {
+    el.textContent = `Slide ${index + 1} of ${slides.length}`;
+  });
+  
+  setTimeout(() => {
+    old.classList.remove(dir);
+    isTransitioning = false;
+  }, 400);
+}
+
+function next() {
+  go(Math.min(index + 1, slides.length - 1));
+}
+
+function prev() {
+  go(Math.max(index - 1, 0));
+}
+
+document.querySelectorAll('.next').forEach(b => b.onclick = next);
+document.querySelectorAll('.prev').forEach(b => b.onclick = prev);
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    next();
+  }
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prev();
+  }
+});
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+});
+
+function handleSwipe() {
+  if (touchEndX < touchStartX - 50) next();
+  if (touchEndX > touchStartX + 50) prev();
+}
+
+document.querySelectorAll('.slide-number').forEach((el) => {
+  el.textContent = `Slide 1 of ${slides.length}`;
+});
+</script>
+</body>
+</html>
+
+
